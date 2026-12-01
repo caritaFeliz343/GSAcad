@@ -1,0 +1,28 @@
+package Modelo;
+
+public class Ramo {
+
+	private String nombre;
+	private Color color;
+	private ArrayList<Actividad> actividades;
+
+	public void agregarActividad() {
+		// TODO - implement Ramo.agregarActividad
+		throw new UnsupportedOperationException();
+	}
+
+	/**
+	 * 
+	 * @param index
+	 */
+	public void eliminarActividad(int index) {
+		// TODO - implement Ramo.eliminarActividad
+		throw new UnsupportedOperationException();
+	}
+
+	public void getActividades() {
+		// TODO - implement Ramo.getActividades
+		throw new UnsupportedOperationException();
+	}
+
+}
