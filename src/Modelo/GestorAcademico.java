@@ -1,5 +1,8 @@
 package Modelo;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class GestorAcademico {
 
 	private ArrayList<Ramo> ramos;

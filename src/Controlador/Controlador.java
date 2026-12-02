@@ -1,6 +1,9 @@
 package Controlador;
 
 import Modelo.*;
+import Vista.VentanaPrincipal;
+
+import java.util.List;
 
 public class Controlador {
 
