@@ -1,5 +1,8 @@
 package Modelo;
 
+import java.awt.*;
+import java.util.ArrayList;
+
 public class Ramo {
 
 	private String nombre;
