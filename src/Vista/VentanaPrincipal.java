@@ -7,6 +7,7 @@ import java.awt.*;
 public class VentanaPrincipal extends JFrame {
 
 	private Controlador controlador;
+	private BarraNavegacion barraNavegacion;
 	private CardLayout cartas;
 	private JPanel contenedor;
 
@@ -32,23 +33,6 @@ public class VentanaPrincipal extends JFrame {
 		setLocationRelativeTo(null);
 		setLayout(new BorderLayout(10, 10));
 
-		// 1. Barra lateral izquierda con los 3 botones
-		JPanel barraLateral = new JPanel();
-		barraLateral.setLayout(new BoxLayout(barraLateral, BoxLayout.Y_AXIS));
-		barraLateral.setBorder(BorderFactory.createEmptyBorder(20, 15, 20, 10));
-
-		JButton btnVista1 = new JButton("1");
-		JButton btnVista2 = new JButton("2");
-		JButton btnVista3 = new JButton("3");
-
-		barraLateral.add(Box.createVerticalGlue());
-		barraLateral.add(btnVista1);
-		barraLateral.add(Box.createRigidArea(new Dimension(0, 15)));
-		barraLateral.add(btnVista2);
-		barraLateral.add(Box.createRigidArea(new Dimension(0, 15)));
-		barraLateral.add(btnVista3);
-		barraLateral.add(Box.createVerticalGlue());
-
 		cartas = new CardLayout();
 		contenedor = new JPanel(cartas);
 
@@ -65,14 +49,8 @@ public class VentanaPrincipal extends JFrame {
 		contenedor.add(panel3, VISTA_3);
 
 
-		btnVista1.addActionListener(e -> mostrarVista(VISTA_1));
-		btnVista2.addActionListener(e -> mostrarVista(VISTA_2));
-		btnVista3.addActionListener(e -> mostrarVista(VISTA_3));
-
-		add(barraLateral, BorderLayout.WEST);
 		add(contenedor, BorderLayout.CENTER);
 	}
-
 
 	public void mostrarVista(String nombre) {
 		cartas.show(contenedor, nombre);
