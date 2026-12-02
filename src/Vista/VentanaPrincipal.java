@@ -1,63 +1,40 @@
 package Vista;
 
-import Controlador.*;
-import javax.swing.*;
-import java.awt.*;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.io.ByteArrayInputStream;
+import javax.swing.JFrame;
+import javax.swing.JPanel;
+
 
 public class VentanaPrincipal extends JFrame {
 
-	private Controlador controlador;
-	private BarraNavegacion barraNavegacion;
-	private CardLayout cartas;
-	private JPanel contenedor;
+	private CardLayout cardLayout;
+	private JPanel panelContenedor;
 
-	// Constantes para identificar cada vista sin errores de tipeo
-	public static final String VISTA_1 = "VISTA_1";
-	public static final String VISTA_2 = "VISTA_2";
-	public static final String VISTA_3 = "VISTA_3";
-
-	public VentanaPrincipal(Controlador controlador) {
-		this.controlador = controlador;
-		inicializarVentana();
-	}
-
-	// Constructor vacío por si necesitas probar la vista sin controlador aún
 	public VentanaPrincipal() {
-		inicializarVentana();
-	}
-
-	public void inicializarVentana() {
-		setTitle("Gestor Académico");
-		setSize(900, 600);
+		setTitle("GSAcad");
+		setSize(800, 600);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setLocationRelativeTo(null);
-		setLayout(new BorderLayout(10, 10));
+		setLayout(new BorderLayout());
 
-		cartas = new CardLayout();
-		contenedor = new JPanel(cartas);
+		// 1. Instanciar la clase externa de navegación y ponerla arriba
+		BarraNavegacion nav = new BarraNavegacion();
+		add(nav, BorderLayout.WEST);
 
-		JPanel panel1 = new JPanel();
-		JPanel panel2 = new JPanel();
-		JPanel panel3 = new JPanel();
+		// 2. Crear el contenedor central con CardLayout
+		cardLayout = new CardLayout();
+		panelContenedor = new JPanel(cardLayout);
 
-		panel1.setBorder(BorderFactory.createTitledBorder("Panel 1"));
-		panel2.setBorder(BorderFactory.createTitledBorder("Panel 2"));
-		panel3.setBorder(BorderFactory.createTitledBorder("Panel 3"));
+		//panelContenedor.add(new PanelUno(), "VISTA_1");
+		//panelContenedor.add(new PanelDos(), "VISTA_2");
+		//panelContenedor.add(new PanelTres(), "VISTA_3");
 
-		contenedor.add(panel1, VISTA_1);
-		contenedor.add(panel2, VISTA_2);
-		contenedor.add(panel3, VISTA_3);
+		add(panelContenedor, BorderLayout.CENTER);
 
-
-		add(contenedor, BorderLayout.CENTER);
-	}
-
-	public void mostrarVista(String nombre) {
-		cartas.show(contenedor, nombre);
-	}
-
-	public void actualizar() {
-		contenedor.revalidate();
-		contenedor.repaint();
+		// 3. Conectar los botones de la barra con el cambio de vista
+		nav.onClickVista1(e -> cardLayout.show(panelContenedor, "VISTA_1"));
+		nav.onClickVista2(e -> cardLayout.show(panelContenedor, "VISTA_2"));
+		nav.onClickVista3(e -> cardLayout.show(panelContenedor, "VISTA_3"));
 	}
 }

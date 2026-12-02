@@ -1,7 +1,6 @@
 package Launcher;
 import Vista.VentanaPrincipal;
-
-import static Vista.VentanaPrincipal.VISTA_1;
+import Vista.BarraNavegacion;
 
 public class Launcher
 {
