@@ -31,13 +31,14 @@ public class VentanaPrincipal extends JFrame {
 		panelContenedor.add(new PanelCalendario(), PANELCALENDARIO);
 		panelContenedor.add(new PanelHoy(), PANELHOY);
 
+		add(panelContenedor, BorderLayout.CENTER);
+
 		nav.onClickVista1(e -> mostrarVista(PANELPRIORIDAD));
 		nav.onClickVista2(e -> mostrarVista(PANELCALENDARIO));
 		nav.onClickVista3(e -> mostrarVista(PANELHOY));
 	}
 
 	public void mostrarVista(String nombre) {
-		System.out.println("Mostrando: " + nombre);   // para comprobar en la consola
-		cardLayout.show(panelContenedor, nombre)
+		cardLayout.show(panelContenedor, nombre);
 	}
 }
