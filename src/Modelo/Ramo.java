@@ -6,26 +6,26 @@ import java.util.ArrayList;
 public class Ramo {
 
 	private String nombre;
-	private ArrayList<Evaluacion> evaluaciones;
+	private ArrayList<Actividad> actividades;
 	public Ramo(String nombre) {
 		this.nombre = nombre;
-		this.evaluaciones = new ArrayList<>();
+		this.actividades = new ArrayList<>();
 	}
 
-	public String getNombreRamo() {
+	public String getNombre() {
 		return nombre;
 	}
 
-	public ArrayList<Evaluacion> getEvaluaciones() {
-		return evaluaciones;
+	public ArrayList<Actividad> getActividades() {
+		return actividades;
 	}
 
-	public void agregarEvaluacion(Evaluacion eval) {
-		evaluaciones.add(eval);
+	public void agregarActividad(Actividad actividad) {
+		actividades.add(actividad);
 	}
 
-	public void eliminarEvaluacion(int index) {
-		evaluaciones.remove(index);
+	public void eliminarActvidad(int index) {
+		actividades.remove(index);
 	}
 
 }
