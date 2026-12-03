@@ -42,4 +42,6 @@ public class PanelDatosRamo extends JPanel {
     public void agregarListenerNombre(DocumentListener listener) {
         txtNombre.getDocument().addDocumentListener(listener);
     }
+
+
 }

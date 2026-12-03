@@ -101,5 +101,19 @@ public class DialogoNuevoRamo extends JDialog {
             @Override public void changedUpdate(DocumentEvent e) { actualizarEstadoBotones(); }
         });
     }
-
+    public PanelDatosRamo getPanelDatosRamo() {
+        return panelDatosRamo;
     }
+
+    public PanelActividades getPanelEvaluaciones() {
+        return panelEvaluaciones;
+    }
+
+    public PanelActividades getPanelTareas() {
+        return panelTareas;
+    }
+
+    public void setFinalizarListener(ActionListener listener) {
+        btnFinalizar.addActionListener(listener);
+    }
+}
