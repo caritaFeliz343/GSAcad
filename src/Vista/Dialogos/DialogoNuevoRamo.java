@@ -62,12 +62,44 @@ public class DialogoNuevoRamo extends JDialog {
 
         btnAtras.setEnabled(pasoActual > 1);
 
-        // En el paso 1 solo avanza si hay nombre; en el paso 2 siempre puede avanzar (evaluaciones opcionales)
         btnSiguiente.setVisible(pasoActual < 3);
         btnSiguiente.setEnabled(pasoActual == 1 ? datosRamoValidos : true);
 
-        // El botón finalizar solo aparece en el paso 3 y requiere que los datos del ramo existan
         btnFinalizar.setVisible(pasoActual == 3);
         btnFinalizar.setEnabled(datosRamoValidos);
     }
+    private void configurarNavegacion() {
+        btnSiguiente.addActionListener(e -> {
+            if (pasoActual == 1 && panelDatosRamo.tieneDatosValidos()) {
+                pasoActual = 2;
+                cardLayout.show(panelContenedor, PASO_EVALUACIONES);
+                actualizarEstadoBotones();
+            } else if (pasoActual == 2) {
+                pasoActual = 3;
+                cardLayout.show(panelContenedor, PASO_TAREAS);
+                actualizarEstadoBotones();
+            }
+        });
+
+        btnAtras.addActionListener(e -> {
+            if (pasoActual == 3) {
+                pasoActual = 2;
+                cardLayout.show(panelContenedor, PASO_EVALUACIONES);
+                actualizarEstadoBotones();
+            } else if (pasoActual == 2) {
+                pasoActual = 1;
+                cardLayout.show(panelContenedor, PASO_DATOS);
+                actualizarEstadoBotones();
+            }
+        });
+
+        btnCancelar.addActionListener(e -> dispose());
+
+        panelDatosRamo.agregarListenerNombre(new DocumentListener() {
+            @Override public void insertUpdate(DocumentEvent e) { actualizarEstadoBotones(); }
+            @Override public void removeUpdate(DocumentEvent e) { actualizarEstadoBotones(); }
+            @Override public void changedUpdate(DocumentEvent e) { actualizarEstadoBotones(); }
+        });
+    }
+
     }
