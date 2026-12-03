@@ -17,4 +17,11 @@ public class Evaluacion {
         return prioridad;
     }
 
+    public void setPrioridad(int prioridad) {
+        if (prioridad >= 1 && prioridad <= 3) {
+            this.prioridad = prioridad;
+        } else {
+            this.prioridad = 1;
+        }
+    }
 }
