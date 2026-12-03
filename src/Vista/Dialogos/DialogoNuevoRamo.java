@@ -57,4 +57,17 @@ public class DialogoNuevoRamo extends JDialog {
         add(panelBotones, BorderLayout.SOUTH);
 
     }
+    private void actualizarEstadoBotones() {
+        boolean datosRamoValidos = panelDatosRamo.tieneDatosValidos();
+
+        btnAtras.setEnabled(pasoActual > 1);
+
+        // En el paso 1 solo avanza si hay nombre; en el paso 2 siempre puede avanzar (evaluaciones opcionales)
+        btnSiguiente.setVisible(pasoActual < 3);
+        btnSiguiente.setEnabled(pasoActual == 1 ? datosRamoValidos : true);
+
+        // El botón finalizar solo aparece en el paso 3 y requiere que los datos del ramo existan
+        btnFinalizar.setVisible(pasoActual == 3);
+        btnFinalizar.setEnabled(datosRamoValidos);
+    }
     }
