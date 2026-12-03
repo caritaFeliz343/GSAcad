@@ -14,6 +14,9 @@ public class Ramo {
 		this.evaluaciones = new ArrayList<>();
 	}
 
+	public String getNombreRamo() {
+		return nombre;
+	}
 
 	public void agregarActividad() {
 		// TODO - implement Ramo.agregarActividad
