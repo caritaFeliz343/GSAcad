@@ -21,6 +21,9 @@ public class Ramo {
 	public void agregarActividad() {
 		// TODO - implement Ramo.agregarActividad
 		throw new UnsupportedOperationException();
+	public ArrayList<Evaluacion> getEvaluaciones() {
+		return evaluaciones;
+	}
 	}
 
 	/**
