@@ -8,6 +8,12 @@ public class Ramo {
 	private String nombre;
 	private Color color;
 	private ArrayList<Actividad> actividades;
+	private ArrayList<Evaluacion> evaluaciones;
+	public Ramo(String nombre) {
+		this.nombre = nombre;
+		this.evaluaciones = new ArrayList<>();
+	}
+
 
 	public void agregarActividad() {
 		// TODO - implement Ramo.agregarActividad
