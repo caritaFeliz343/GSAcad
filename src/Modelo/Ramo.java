@@ -6,8 +6,6 @@ import java.util.ArrayList;
 public class Ramo {
 
 	private String nombre;
-	private Color color;
-	private ArrayList<Actividad> actividades;
 	private ArrayList<Evaluacion> evaluaciones;
 	public Ramo(String nombre) {
 		this.nombre = nombre;
@@ -18,26 +16,16 @@ public class Ramo {
 		return nombre;
 	}
 
-	public void agregarActividad() {
-		// TODO - implement Ramo.agregarActividad
-		throw new UnsupportedOperationException();
 	public ArrayList<Evaluacion> getEvaluaciones() {
 		return evaluaciones;
 	}
+
+	public void agregarEvaluacion(Evaluacion eval) {
+		evaluaciones.add(eval);
 	}
 
-	/**
-	 * 
-	 * @param index
-	 */
-	public void eliminarActividad(int index) {
-		// TODO - implement Ramo.eliminarActividad
-		throw new UnsupportedOperationException();
-	}
-
-	public void getActividades() {
-		// TODO - implement Ramo.getActividades
-		throw new UnsupportedOperationException();
+	public void eliminarEvaluacion(int index) {
+		evaluaciones.remove(index);
 	}
 
 }
