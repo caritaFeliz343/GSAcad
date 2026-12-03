@@ -30,7 +30,7 @@ public class PanelActividades extends JPanel {
         cmbPrioridad = new JComboBox<>(new String[]{"Baja", "Media", "Alta"});
         panelFormulario.add(cmbPrioridad);
 
-        panelFormulario.add(new JLabel("")); // Espacio vacío para alinear el botón
+        panelFormulario.add(new JLabel(""));
         btnAgregar = new JButton("Agregar");
         panelFormulario.add(btnAgregar);
 

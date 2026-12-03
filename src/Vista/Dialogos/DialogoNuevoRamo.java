@@ -1,4 +1,60 @@
 package Vista.Dialogos;
 
-public class DialogoNuevoRamo {
-}
+import javax.swing.*;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
+import java.awt.*;
+import java.awt.event.ActionListener;
+
+public class DialogoNuevoRamo extends JDialog {
+    private static final String PASO_DATOS = "PASO_DATOS";
+    private static final String PASO_EVALUACIONES = "PASO_EVALUACIONES";
+    private static final String PASO_TAREAS = "PASO_TAREAS";
+
+    private CardLayout cardLayout;
+    private JPanel panelContenedor;
+    private int pasoActual = 1;
+
+    private PanelDatosRamo panelDatosRamo;
+    private PanelActividades panelEvaluaciones;
+    private PanelActividades panelTareas;
+
+    private JButton btnAtras;
+    private JButton btnSiguiente;
+    private JButton btnFinalizar;
+    private JButton btnCancelar;
+
+    public DialogoNuevoRamo(Frame parent) {
+        super(parent, "Nuevo Ramo", true);
+        setSize(450, 500);
+        setLocationRelativeTo(parent);
+        setLayout(new BorderLayout(10, 10));
+
+        cardLayout = new CardLayout();
+        panelContenedor = new JPanel(cardLayout);
+
+        panelDatosRamo = new PanelDatosRamo();
+        panelEvaluaciones = new PanelActividades("Ingrese sus evaluaciones");
+        panelTareas = new PanelActividades("Ingrese sus tareas");
+
+        panelContenedor.add(panelDatosRamo, PASO_DATOS);
+        panelContenedor.add(panelEvaluaciones, PASO_EVALUACIONES);
+        panelContenedor.add(panelTareas, PASO_TAREAS);
+
+        add(panelContenedor, BorderLayout.CENTER);
+
+        JPanel panelBotones = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        btnCancelar = new JButton("Cancelar");
+        btnAtras = new JButton("Atrás");
+        btnSiguiente = new JButton("Siguiente");
+        btnFinalizar = new JButton("Finalizar");
+
+        panelBotones.add(btnCancelar);
+        panelBotones.add(btnAtras);
+        panelBotones.add(btnSiguiente);
+        panelBotones.add(btnFinalizar);
+
+        add(panelBotones, BorderLayout.SOUTH);
+
+    }
+    }
