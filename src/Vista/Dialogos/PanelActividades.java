@@ -48,4 +48,48 @@ public class PanelActividades extends JPanel {
     }
 
 
+    public void setAgregarListener(ActionListener listener) {
+        btnAgregar.addActionListener(listener);
+    }
+
+    public String getNombreIngresado() {
+        return txtNombre.getText().trim();
+    }
+
+    public String getFechaIngresada() {
+        return txtFecha.getText().trim();
+    }
+
+    public String getPrioridadIngresada() {
+        return (String) cmbPrioridad.getSelectedItem();
+    }
+
+    public void limpiarCampos() {
+        txtNombre.setText("");
+        txtFecha.setText("");
+        cmbPrioridad.setSelectedIndex(0);
+    }
+
+    public void agregarTarjetaVisual(String nombre, String fecha, String prioridad) {
+        JPanel tarjeta = crearTarjeta(nombre, fecha, prioridad);
+        panelListaIngresadas.add(tarjeta);
+        panelListaIngresadas.revalidate();
+        panelListaIngresadas.repaint();
+    }
+
+    private JPanel crearTarjeta(String nombre, String fecha, String prioridad) {
+        JPanel tarjeta = new JPanel(new BorderLayout(10, 5));
+        tarjeta.setBorder(BorderFactory.createEtchedBorder());
+        tarjeta.setMaximumSize(new Dimension(Integer.MAX_VALUE, 50));
+
+        JPanel panelInfo = new JPanel(new GridLayout(2, 1));
+        panelInfo.add(new JLabel(nombre));
+        panelInfo.add(new JLabel(fecha));
+
+        tarjeta.add(panelInfo, BorderLayout.CENTER);
+        tarjeta.add(new JLabel("[" + prioridad + "]"), BorderLayout.EAST);
+
+        return tarjeta;
+    }
+
 }
