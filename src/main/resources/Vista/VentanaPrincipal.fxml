@@ -18,10 +18,11 @@
     <!-- CONTENEDOR 1: Barra de Navegación Flotante (Izquierda) -->
     <VBox fx:id="contenedorNavegacion" alignment="CENTER" minWidth="56.0" prefWidth="56.0" maxHeight="260.0"
           spacing="20.0" styleClass="barra-navegacion">
-
         <padding>
             <Insets bottom="20.0" top="20.0" />
         </padding>
+
+        <fx:include fx:id="barraNavegacion" source="BarraNavegacion.fxml" />
     </VBox>
 
     <!-- CONTENEDOR 2: Panel Lateral de Ramos / Tareas (Centro-Izquierda) -->

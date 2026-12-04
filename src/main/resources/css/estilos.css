@@ -1,17 +1,12 @@
-/* Fondo morado muy oscuro de toda la ventana */
-.fondo-principal {
-    -fx-background-color: #160c1c;
-}
 
-/* Contenedor 1: Cápsula flotante de navegación */
-.barra-navegacion {
-    -fx-background-color: #0b050f;
-    -fx-background-radius: 16px;
+
+.fondo-principal {
+    -fx-background-color: #000000;
 }
 
 /* Contenedor 2: Rectángulo oscuro alto para los ramos/tareas */
 .panel-lateral {
-    -fx-background-color: #09040c;
+    -fx-background-color: #1f1e1e;
     -fx-background-radius: 8px;
 }
 
@@ -20,4 +15,36 @@
     -fx-background-color: transparent;
     /* Puedes descomentar la siguiente línea temporalmente para ver dónde empieza y termina: */
     /* -fx-border-color: #2d1b38; -fx-border-radius: 8px; -fx-border-style: dashed; */
+}
+
+/*ESTILO DE BARRA DE NAVEGACION
+ */
+.barra-navegacion {
+    -fx-background-color: #0b050f;
+}
+
+/* Quitamos el fondo gris y borde por defecto de los botones de JavaFX */
+.boton-nav {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10px;
+    -fx-padding: 8px;
+    -fx-cursor: hand;
+}
+
+/* Color base de los iconos (morado oscuro/apagado como en tu diseño) */
+.boton-nav .icono-nav {
+    -fx-icon-color: #6b21a8;
+}
+
+.boton-nav:hover {
+    -fx-background-color: #000000;
+}
+
+.boton-nav:hover .icono-nav {
+    -fx-icon-color: #d8b4fe; /* Morado claro brillante */
+}
+
+/* Estilo cuando el botón está seleccionado/activo */
+.boton-nav-activo .icono-nav {
+    -fx-icon-color: #a855f7; /* Morado neón vibrante */
 }
