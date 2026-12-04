@@ -1,6 +1,5 @@
-package Launcher;
+package main.java.Launcher;
 import Vista.VentanaPrincipal;
-import Vista.BarraNavegacion;
 
 public class Launcher
 {

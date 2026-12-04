@@ -1,6 +1,5 @@
-package Modelo;
+package main.java.Modelo;
 
-import java.awt.*;
 import java.util.ArrayList;
 
 public class Ramo {

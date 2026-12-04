@@ -1,6 +1,6 @@
-package Controlador;
+package main.java.Controlador;
 
-import Modelo.*;
+import main.java.Modelo.*;
 import Vista.VentanaPrincipal;
 
 import java.util.List;

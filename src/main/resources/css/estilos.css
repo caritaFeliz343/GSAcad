@@ -1,0 +1,23 @@
+/* Fondo morado muy oscuro de toda la ventana */
+.fondo-principal {
+    -fx-background-color: #160c1c;
+}
+
+/* Contenedor 1: Cápsula flotante de navegación */
+.barra-navegacion {
+    -fx-background-color: #0b050f;
+    -fx-background-radius: 16px;
+}
+
+/* Contenedor 2: Rectángulo oscuro alto para los ramos/tareas */
+.panel-lateral {
+    -fx-background-color: #09040c;
+    -fx-background-radius: 8px;
+}
+
+/* Contenedor 3: Área principal (transparente o con borde sutil mientras desarrollas) */
+.panel-contenido {
+    -fx-background-color: transparent;
+    /* Puedes descomentar la siguiente línea temporalmente para ver dónde empieza y termina: */
+    /* -fx-border-color: #2d1b38; -fx-border-radius: 8px; -fx-border-style: dashed; */
+}
