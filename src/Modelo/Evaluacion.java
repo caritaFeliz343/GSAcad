@@ -1,6 +1,6 @@
 package Modelo;
 
-public class Evaluacion {
+public class Evaluacion extends Actividad {
     private String nombre;
     private int prioridad;
 
