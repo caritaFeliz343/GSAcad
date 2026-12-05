@@ -24,7 +24,7 @@
 .contenedor-calendario {
     -fx-background-color: -surface;
     -fx-background-radius: 8px;
-    -fx-padding: 24px 20px;
+    -fx-padding: 50px 20px;
     -fx-spacing: 16px;
     -fx-pref-width: 240px;
 
@@ -62,3 +62,31 @@
 .boton-nav-activo .icono-nav {
     -fx-icon-color: -icon-active;
 }
+
+.calendario {
+        -fx-background-color: transparent;
+    }
+
+    .encabezado-dia {
+        -fx-background-color: -bg;
+        -fx-text-fill: -text-muted;
+        -fx-font-size: 18px;
+        -fx-alignment: center;
+
+        -fx-pref-height: 60px;
+
+
+        -fx-border-color: #39393D;
+        -fx-border-width: 0.5px;
+    }
+
+    .celda-calendario {
+        -fx-background-color: -bg;
+        -fx-text-fill: -text-muted;
+        -fx-font-size: 20px;
+        -fx-alignment: center;
+
+        -fx-border-color: #39393D;
+        -fx-border-width: 0.5px;
+
+    }
