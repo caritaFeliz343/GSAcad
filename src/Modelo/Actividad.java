@@ -4,6 +4,15 @@ import java.time.LocalDate;
 
 public abstract class Actividad {
 
+	public Actividad(String nombre, int prioridad, LocalDate fecha, boolean completado, TipoActividad tipoActividad)
+	{
+		this.nombre = nombre;
+		this.prioridad = prioridad;
+		this.fecha = fecha;
+		this.completado = completado;
+		this.tipoActividad = tipoActividad;
+	}
+
 	private String nombre;
 	private int prioridad;
 	private LocalDate fecha;
