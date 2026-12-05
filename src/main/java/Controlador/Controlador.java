@@ -1,14 +1,10 @@
-package main.java.Controlador;
+package Controlador;
 
 import main.java.Modelo.*;
-import Vista.VentanaPrincipal;
 
 import java.util.List;
 
 public class Controlador {
-
-	private GestorAcademico gestor;
-	private VentanaPrincipal ventana;
 
 	public void iniciar() {
 		// TODO - implement Controlador.iniciar
