@@ -29,4 +29,8 @@ public abstract class Actividad {
 	{
 		return tipoActividad;
 	}
+	public LocalDate getFecha()
+	{
+		return fecha;
+	}
 }
