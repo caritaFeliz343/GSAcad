@@ -2,23 +2,21 @@ package Modelo;
 
 import java.time.LocalDate;
 
-public abstract class Actividad {
+public class Actividad {
 
-	public Actividad(String nombre, int prioridad, LocalDate fecha, boolean completado, TipoActividad tipoActividad)
+	public Actividad(String nombre, int prioridad, LocalDate fecha, TipoActividad tipoActividad)
 	{
 		this.nombre = nombre;
 		this.prioridad = prioridad;
 		this.fecha = fecha;
-		this.completado = completado;
 		this.tipoActividad = tipoActividad;
 	}
 
 	private String nombre;
 	private int prioridad;
 	private LocalDate fecha;
-	private boolean completado;
+	private boolean completado = false;
 	private TipoActividad tipoActividad;
-
 
 	public String getNombreActividad()
 	{
@@ -28,12 +26,10 @@ public abstract class Actividad {
 	{
 		return prioridad;
 	}
-
 	public boolean getCompletado()
 	{
 		return completado;
 	}
-
 	public TipoActividad getTipoActividad()
 	{
 		return tipoActividad;
@@ -41,5 +37,13 @@ public abstract class Actividad {
 	public LocalDate getFecha()
 	{
 		return fecha;
+	}
+	public void marcarCompletado()
+	{
+		this.completado = true;
+	}		// en vez de setters
+	public void desmarcarCompletado()
+	{
+		this.completado = false;
 	}
 }
