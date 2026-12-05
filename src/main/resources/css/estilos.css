@@ -21,10 +21,16 @@
     -fx-background-radius: 8px;
 }
 
+.titulo-ramos {
+    -fx-text-fill: -text;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+}
+
 .contenedor-calendario {
-    -fx-background-color: -surface;
+    -fx-background-color: transparent;
     -fx-background-radius: 8px;
-    -fx-padding: 50px 20px;
+    -fx-padding: 80px 20px 40px 20px;
     -fx-spacing: 16px;
     -fx-pref-width: 240px;
 
@@ -89,4 +95,18 @@
         -fx-border-color: #39393D;
         -fx-border-width: 0.5px;
 
+    }
+
+    .boton-agregar-ramo {
+        -fx-background-color: -primary;
+        -fx-text-fill: -text;
+        -fx-font-size: 16px;
+        -fx-background-radius: 8px;
+        -fx-alignment: center;
+        -fx-cursor: hand;
+        -fx-max-height: 50px;
+    }
+
+    .boton-agregar-ramo:hover {
+        -fx-background-color: -primary-hover;
     }
