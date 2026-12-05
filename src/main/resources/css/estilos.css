@@ -1,29 +1,43 @@
-
-
-.fondo-principal {
-    -fx-background-color: #000000;
+.root {
+    -bg: #0D0D0D;
+    -surface: #17161A;
+    -surface-raised: #212026;
+    -primary: #6100E0;
+    -primary-hover: #4C22C8;
+    -disabled: #766C91;
+    -text: #FFFFFF;
+    -text-muted: #afadb1;
+    -icon-muted: #554F68;
+    -icon-active: #6100E0;
+    -icon-hover: #7D5C9B;
 }
 
-/* Contenedor 2: Rectángulo oscuro alto para los ramos/tareas */
-.panel-lateral {
-    -fx-background-color: #1f1e1e;
+.fondo-principal {
+    -fx-background-color: -bg;
+}
+
+.contenedor-ramos {
+    -fx-background-color: -surface;
     -fx-background-radius: 8px;
 }
 
-/* Contenedor 3: Área principal (transparente o con borde sutil mientras desarrollas) */
-.panel-contenido {
-    -fx-background-color: transparent;
-    /* Puedes descomentar la siguiente línea temporalmente para ver dónde empieza y termina: */
-    /* -fx-border-color: #2d1b38; -fx-border-radius: 8px; -fx-border-style: dashed; */
+.contenedor-calendario {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8px;
+    -fx-padding: 24px 20px;
+    -fx-spacing: 16px;
+    -fx-pref-width: 240px;
+
 }
 
-/*ESTILO DE BARRA DE NAVEGACION
- */
+/*ESTILO DE BARRA DE NAVEGACION */
 .barra-navegacion {
-    -fx-background-color: #0b050f;
+    -fx-background-color: -surface;
+    -fx-background-radius: 8px;
+    -fx-padding: 22px 8px;
 }
 
-/* Quitamos el fondo gris y borde por defecto de los botones de JavaFX */
+
 .boton-nav {
     -fx-background-color: transparent;
     -fx-background-radius: 10px;
@@ -31,20 +45,20 @@
     -fx-cursor: hand;
 }
 
-/* Color base de los iconos (morado oscuro/apagado como en tu diseño) */
+
 .boton-nav .icono-nav {
-    -fx-icon-color: #6b21a8;
+    -fx-icon-color: -icon-muted;
 }
 
 .boton-nav:hover {
-    -fx-background-color: #000000;
+    -fx-background-color: -icon-hover;
 }
 
 .boton-nav:hover .icono-nav {
-    -fx-icon-color: #d8b4fe; /* Morado claro brillante */
+    -fx-icon-color: -icon-hover;
 }
 
-/* Estilo cuando el botón está seleccionado/activo */
+
 .boton-nav-activo .icono-nav {
-    -fx-icon-color: #a855f7; /* Morado neón vibrante */
+    -fx-icon-color: -icon-active;
 }

@@ -5,31 +5,33 @@
 <?import javafx.scene.layout.*?>
 <?import org.kordamp.ikonli.javafx.*?>
 
-<VBox alignment="CENTER" maxHeight="260.0" minWidth="56.0" prefWidth="56.0" spacing="20.0" styleClass="barra-navegacion"
+<VBox alignment="CENTER" maxHeight="280.0" minWidth="56.0" prefWidth="56.0" spacing="20.0" styleClass="barra-navegacion"
       stylesheets="@../css/estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
 
+
     <padding>
-        <Insets bottom="20.0" top="20.0" />
+        <Insets top="22.0" right="8.0" bottom="22.0" left="8.0" />
     </padding>
 
+
     <!-- Prioridad -->
-    <Button fx:id="btnPrioridad" styleClass="boton-nav, boton-nav-activo" >
+    <Button fx:id="btnPrioridad" styleClass="boton-nav" >
         <graphic>
-            <FontIcon iconLiteral="mdi2f-format-list-bulleted-type" iconSize="24" selectionFill="#392f2f" styleClass="icono-nav" />
+            <FontIcon iconLiteral="mdi2f-format-list-bulleted-type" iconSize="32" selectionFill="#392f2f" styleClass="icono-nav" />
         </graphic>
     </Button>
 
     <!-- Calendario -->
     <Button fx:id="btnCalendario" styleClass="boton-nav">
         <graphic>
-            <FontIcon iconLiteral="mdi2c-calendar-blank-outline" iconSize="24" styleClass="icono-nav" />
+            <FontIcon iconLiteral="mdi2c-calendar-blank-outline" iconSize="32" styleClass="icono-nav" />
         </graphic>
     </Button>
 
     <!--Tareas -->
     <Button fx:id="btnHoy" styleClass="boton-nav">
         <graphic>
-            <FontIcon iconLiteral="mdi2c-checkbox-marked-outline" iconSize="24" styleClass="icono-nav" />
+            <FontIcon iconLiteral="mdi2c-checkbox-marked-outline" iconSize="32" styleClass="icono-nav" />
         </graphic>
     </Button>
 

@@ -12,32 +12,27 @@
 
     <!-- Margen externo de toda la ventana -->
     <padding>
-        <Insets bottom="30.0" left="25.0" right="35.0" top="30.0" />
+        <Insets top="24.0" right="32.0" bottom="24.0" left="24.0" />
     </padding>
 
-    <!-- CONTENEDOR 1: Barra de Navegación Flotante (Izquierda) -->
-    <VBox fx:id="contenedorNavegacion" alignment="CENTER" minWidth="56.0" prefWidth="56.0" maxHeight="260.0"
-          spacing="20.0" styleClass="barra-navegacion">
-        <padding>
-            <Insets bottom="20.0" top="20.0" />
-        </padding>
-
-        <fx:include fx:id="barraNavegacion" source="BarraNavegacion.fxml" />
-    </VBox>
-
+    <fx:include fx:id="barraNavegacion" source="BarraNavegacion.fxml" />
+    
     <!-- CONTENEDOR 2: Panel Lateral de Ramos / Tareas (Centro-Izquierda) -->
     <VBox fx:id="contenedorLateral" minWidth="300.0" prefWidth="320.0" spacing="16.0"
-          styleClass="panel-lateral">
+          styleClass="contenedor-ramos">
         <padding>
             <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
         </padding>
     </VBox>
 
     <!-- CONTENEDOR 3: Área Dinámica Principal / Calendario (Derecha) -->
-    <StackPane fx:id="contenedorContenido" HBox.hgrow="ALWAYS" styleClass="panel-contenido">
+    <StackPane fx:id="contenedorContenido" HBox.hgrow="ALWAYS"
+               styleClass="contenedor-calendario">
         <padding>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
         </padding>
     </StackPane>
+
+
 
 </HBox>
