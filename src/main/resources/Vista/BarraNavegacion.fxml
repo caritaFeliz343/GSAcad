@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import org.kordamp.ikonli.javafx.*?>
+
+<VBox alignment="CENTER" maxHeight="380.0" minWidth="56.0" prefWidth="56.0" spacing="20.0" styleClass="barra-navegacion"
+      stylesheets="@../css/estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controlador.BarraNavegacionController" fx:id="barra">
+
+    <padding>
+        <Insets top="22.0" right="8.0" bottom="22.0" left="8.0" />
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="grupo"/>
+    </fx:define>
+
+    <!-- Prioridad -->
+    <ToggleButton fx:id="btnPrioridad" styleClass="boton-nav" onAction="#alPresionarPrioridad" toggleGroup="$grupo">
+        <graphic>
+            <FontIcon iconLiteral="mdi2f-format-list-bulleted-type" iconSize="32" selectionFill="#392f2f" styleClass="icono-nav" />
+        </graphic>
+    </ToggleButton>
+
+    <!-- Calendario -->
+    <ToggleButton fx:id="btnCalendario" styleClass="boton-nav" onAction="#alPresionarCalendario" toggleGroup="$grupo">
+        <graphic>
+            <FontIcon iconLiteral="mdi2c-calendar-blank-outline" iconSize="32" styleClass="icono-nav" />
+        </graphic>
+    </ToggleButton>
+
+    <!--Tareas -->
+    <ToggleButton fx:id="btnHoy" styleClass="boton-nav" onAction="#alPresionarHoy" toggleGroup="$grupo">
+        <graphic>
+            <FontIcon iconLiteral="mdi2c-checkbox-marked-outline" iconSize="32" styleClass="icono-nav" />
+        </graphic>
+    </ToggleButton>
+
+</VBox>

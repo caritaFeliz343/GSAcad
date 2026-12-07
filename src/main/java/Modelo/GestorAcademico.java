@@ -1,4 +1,4 @@
-package Modelo;
+package main.java.Modelo;
 
 import java.util.ArrayList;
 import java.util.List;

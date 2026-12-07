@@ -1,4 +1,4 @@
-package Modelo;
+package main.java.Modelo;
 
 import java.time.LocalDate;
 
@@ -41,7 +41,7 @@ public class Actividad {
 	public void marcarCompletado()
 	{
 		this.completado = true;
-	}		// en vez de setters
+	}		
 	public void desmarcarCompletado()
 	{
 		this.completado = false;

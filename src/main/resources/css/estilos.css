@@ -1,0 +1,124 @@
+.root {
+    -bg: #0D0D0D;
+    -surface: #17161A;
+    -surface-raised: #212026;
+    -primary: #6100E0;
+    -primary-hover: #4C22C8;
+    -disabled: #766C91;
+    -text: #FFFFFF;
+    -text-muted: #afadb1;
+    -icon-muted: #554F68;
+    -icon-active: #6100E0;
+    -icon-hover: #7D5C9B;
+}
+
+.fondo-principal {
+    -fx-background-color: -bg;
+}
+
+.contenedor-ramos {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8px;
+}
+
+.titulo-ramos {
+    -fx-text-fill: -text;
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+}
+
+.contenedor-calendario {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-padding: 80px 20px 40px 20px;
+    -fx-spacing: 16px;
+    -fx-pref-width: 240px;
+
+}
+
+/*ESTILO DE BARRA DE NAVEGACION */
+.barra-navegacion {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8px;
+    -fx-padding: 22px 8px;
+}
+
+
+.boton-nav {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10px;
+    -fx-padding: 8px;
+    -fx-cursor: hand;
+}
+
+
+.boton-nav .icono-nav {
+    -fx-icon-color: -icon-muted;
+}
+
+.boton-nav:hover {
+    -fx-background-color: -icon-hover;
+}
+
+.boton-nav:hover .icono-nav {
+    -fx-icon-color: -icon-hover;
+}
+
+
+.boton-nav-activo .icono-nav {
+    -fx-icon-color: -icon-active;
+}
+
+.calendario {
+        -fx-background-color: transparent;
+    }
+
+    .encabezado-dia {
+        -fx-background-color: -bg;
+        -fx-text-fill: -text-muted;
+        -fx-font-size: 18px;
+        -fx-alignment: center;
+
+        -fx-pref-height: 60px;
+
+
+        -fx-border-color: #39393D;
+        -fx-border-width: 0.5px;
+    }
+
+    .celda-calendario {
+        -fx-background-color: -bg;
+        -fx-text-fill: -text-muted;
+        -fx-font-size: 20px;
+        -fx-alignment: center;
+
+        -fx-border-color: #39393D;
+        -fx-border-width: 0.5px;
+
+    }
+
+    .boton-agregar-ramo {
+        -fx-background-color: -primary;
+        -fx-text-fill: -text;
+        -fx-font-size: 16px;
+        -fx-background-radius: 8px;
+        -fx-alignment: center;
+        -fx-cursor: hand;
+        -fx-max-height: 50px;
+    }
+
+    .boton-agregar-ramo:hover {
+        -fx-background-color: -primary-hover;
+    }
+
+    /*PANELES*/
+
+    .contenedor-prioridad {
+        -fx-background-color: -surface;
+        -fx-text: "Prioridad";
+    }
+
+    .contenedor-hoy {
+        -fx-background-color: -surface;
+        -fx-text: "Hoy";
+    }
