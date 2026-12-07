@@ -46,11 +46,11 @@ public class Controlador {
 
 	/**
 	 * 
-	 * @param tarea
+	 * @param actividad
 	 * @param completada
 	 */
-	public void marcarTarea(Tarea tarea, boolean completada) {
-		// TODO - implement Controlador.marcarTarea
+	public void marcarActividad(Actividad actividad, boolean completada) {
+		// TODO - implement Controlador.marcarActividad
 		throw new UnsupportedOperationException();
 	}
 
