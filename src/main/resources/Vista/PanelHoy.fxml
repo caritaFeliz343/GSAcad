@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="panelHoy" HBox.hgrow="ALWAYS" maxHeight="Infinity"
+      styleClass="contenedor-hoy" stylesheets="@../css/estilos.css"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+    <HBox.margin>
+        <Insets left="25.0" />
+    </HBox.margin>
+
+</VBox>

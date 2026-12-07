@@ -110,3 +110,13 @@
     .boton-agregar-ramo:hover {
         -fx-background-color: -primary-hover;
     }
+
+    /*PANELES*/
+
+    .contenedor-prioridad {
+        -fx-background-color: -surface;
+    }
+
+    .contenedor-hoy {
+        -fx-background-color: -surface;
+    }
