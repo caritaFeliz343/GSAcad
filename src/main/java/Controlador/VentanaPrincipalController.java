@@ -8,8 +8,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 
 public class VentanaPrincipalController {
+    public VBox barra;
     @FXML
     private StackPane contenido;
 
@@ -19,4 +21,39 @@ public class VentanaPrincipalController {
 
     private final Map<String, Node> vistas = new HashMap<>();
     private final Map<String, Object> controladoresDeVista = new HashMap<>();
+
+    @FXML
+    private void initialize() {
+        // La barra avisa, la ventana decide
+        barraController.setAlElegirVista(this::mostrarVista);
+    }
+
+    public void mostrarVista(String nombre) {
+        Node vista = vistas.containsKey(nombre) ? vistas.get(nombre) : cargarVista(nombre);
+        contenido.getChildren().setAll(vista);
+        vistaActual = nombre;
+        actualizarVistaActual();
+    }
+
+    private Node cargarVista(String nombre) {
+        URL ubicacion = getClass().getResource("/Vista/" + nombre + ".fxml");
+        if (ubicacion == null) {
+            throw new IllegalStateException("No existe el archivo /vista/" + nombre + ".fxml");
+        }
+        try {
+            FXMLLoader loader = new FXMLLoader(ubicacion);
+            Node vista = loader.load();
+            vistas.put(nombre, vista);
+            return vista;
+        } catch (IOException e) {
+            throw new IllegalStateException("No se pudo cargar " + nombre + ".fxml", e);
+        }
+    }
+
+    private void actualizarVistaActual() {
+        Object ctrl = controladoresDeVista.get(vistaActual);
+        if (ctrl instanceof Actualizable a) {
+            a.actualizar();
+        }
+    }
 }

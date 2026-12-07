@@ -4,10 +4,12 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.scene.control.Button?>
 <VBox fx:id="panelHoy" HBox.hgrow="ALWAYS" maxHeight="Infinity"
       styleClass="contenedor-hoy" stylesheets="@../css/estilos.css"
       xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
 
+    <Button text="PanelHoy"/>
     <HBox.margin>
         <Insets left="25.0" />
     </HBox.margin>

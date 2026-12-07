@@ -13,14 +13,17 @@
 <!-- Contenedor Raíz: Alinea los 3 bloques horizontalmente -->
 <HBox fx:id="rootContainer" alignment="CENTER_LEFT" prefHeight="720.0" prefWidth="1200.0" spacing="24.0"
       styleClass="fondo-principal" stylesheets="@../css/estilos.css"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controlador.VentanaPrincipalController"
+>
 
     <!-- Margen externo de toda la ventana -->
     <padding>
         <Insets top="24.0" right="32.0" bottom="24.0" left="48.0" />
     </padding>
 
-    <fx:include fx:id="barraNavegacion" source="BarraNavegacion.fxml" />
+    <fx:include fx:id="barra" source="BarraNavegacion.fxml" />
+
 
     <!-- CONTENEDOR 2: Panel Lateral de Ramos / Tareas (Centro-Izquierda) -->
     <VBox minWidth="260.0"
@@ -68,7 +71,7 @@
     </VBox>
 
     <!-- CONTENEDOR 3: Área Dinámica Principal / Calendario (Derecha) -->
-    <StackPane fx:id="contenedorContenido" HBox.hgrow="ALWAYS"
+    <StackPane fx:id="contenido" HBox.hgrow="ALWAYS"
                styleClass="contenedor-calendario">
         <padding>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />

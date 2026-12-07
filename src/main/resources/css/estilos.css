@@ -115,8 +115,10 @@
 
     .contenedor-prioridad {
         -fx-background-color: -surface;
+        -fx-text: "Prioridad";
     }
 
     .contenedor-hoy {
         -fx-background-color: -surface;
+        -fx-text: "Hoy";
     }
