@@ -1,4 +1,4 @@
-package main.java.Controlador.Dialogos;
+package Controlador.Dialogos;
 
 public class DialogosNuevoRamoController {
 }

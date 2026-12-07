@@ -1,6 +1,7 @@
 package Controlador;
 
-import main.java.Modelo.*;
+import Modelo.Actividad;
+import Modelo.Ramo;
 
 import java.util.List;
 
