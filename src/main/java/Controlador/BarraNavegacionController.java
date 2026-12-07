@@ -13,5 +13,31 @@ public class BarraNavegacionController {
     @FXML private ToggleButton btnCalendario;
     @FXML private ToggleButton btnHoy;
 
+    private Consumer<String> alElegirVista;
 
+    public void setAlElegirVista(Consumer<String> accion) {
+        this.alElegirVista = accion;
+    }
+
+    @FXML
+    private void alPresionarPrioridad() {
+        elegir(btnPrioridad, VISTA_PRIORIDAD);
+    }
+
+    @FXML
+    private void alPresionarCalendario() {
+        elegir(btnCalendario, VISTA_CALENDARIO);
+    }
+
+    @FXML
+    private void alPresionarHoy() {
+        elegir(btnHoy, VISTA_HOY);
+    }
+
+    private void elegir(ToggleButton boton, String vista) {
+        boton.setSelected(true);
+        if (alElegirVista != null) {
+            alElegirVista.accept(vista);
+        }
+    }
 }
