@@ -9,7 +9,8 @@
     -text-muted: #afadb1;
     -icon-muted: #554F68;
     -icon-active: #6100E0;
-    -icon-hover: #7D5C9B;
+    -icon-hover: rgb(213,182,245,0.5);
+    -background-hover: rgb(125,92,155,0.5);
 }
 
 .fondo-principal {
@@ -22,7 +23,7 @@
 }
 
 .titulo-ramos {
-    -fx-text-fill: -text;
+    -fx-text-fill: #ffffff;
     -fx-font-size: 40px;
     -fx-font-weight: bold;
 }
@@ -38,14 +39,14 @@
 
 /*ESTILO DE BARRA DE NAVEGACION */
 .barra-navegacion {
-    -fx-background-color: -surface;
+    -fx-background-color: #17161a;
     -fx-background-radius: 8px;
     -fx-padding: 22px 8px;
 }
 
 
 .boton-nav {
-    -fx-background-color: transparent;
+    -fx-background-color: rgb(100,100,100,0.1);
     -fx-background-radius: 8px;
     -fx-padding: 8px;
     -fx-cursor: hand;
@@ -57,7 +58,7 @@
 }
 
 .boton-nav:hover {
-    -fx-background-color: -icon-hover;
+    -fx-background-color: -background-hover;
 }
 
 .boton-nav:hover .icono-nav {
@@ -66,7 +67,7 @@
 
 
 .boton-nav-activo .icono-nav {
-    -fx-icon-color: -icon-active;
+    -fx-icon-color: #ffffff;
 }
 
 .calendario {
@@ -130,4 +131,8 @@
     .dialogo{
         -fx-background-color: #151417;
         -fx-background-radius: 8px;
+    }
+    .dialogoFondoInput{
+        -fx-background-color: #383741;
+        -fx-text-fill: #bdbdbd;
     }

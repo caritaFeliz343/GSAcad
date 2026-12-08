@@ -12,6 +12,7 @@
       maxWidth="-Infinity"
       maxHeight="-Infinity"
       styleClass="dialogo"
+      stylesheets="@../../css/estilos.css"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="Controlador.Dialogos.DialogosNuevoRamoController">
@@ -24,7 +25,9 @@
            styleClass="titulo-ramos"
            style="-fx-font-size: 22px;"/>
 
-    <TextField fx:id="campoNombre" promptText="Ej: Cálculo I"/>
+
+    <TextField fx:id="campoNombre" promptText="Ej: Cálculo I" styleClass="dialogoFondoInput"/>
+
 
     <HBox spacing="12.0" alignment="CENTER_RIGHT">
         <Button text="Cancelar" onAction="#alPresionarCancelar"/> <!-- TODO IMPLEMENTAR-->
