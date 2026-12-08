@@ -1,5 +1,6 @@
 package Launcher;
 
+import fr.brouillard.oss.cssfx.CSSFX;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -19,7 +20,7 @@ public class Launcher extends Application {
         );
 
         Scene scene = new Scene(loader.load());
-
+        CSSFX.start();
         stage.setTitle("GSAcad");
         stage.setMaximized(true);
         stage.setScene(scene);
