@@ -6,6 +6,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.ColorPicker?>
 
 <VBox spacing="16.0"
       prefWidth="360.0"
@@ -23,15 +24,23 @@
 
     <Label text="Nuevo ramo"
            styleClass="titulo-ramos"
-           style="-fx-font-size: 22px;"/>
+           style="-fx-font-size: 18px;"/>
 
 
     <TextField fx:id="campoNombre" promptText="Ej: Cálculo I" styleClass="dialogoFondoInput"/>
+    <Label text="Color"
+           styleClass="titulo-ramos"
+           style="-fx-font-size: 18px;"
+    />
+
+    <ColorPicker fx:id="selectorColor"
+                 maxWidth="Infinity"
+    />
 
 
     <HBox spacing="12.0" alignment="CENTER_RIGHT">
-        <Button text="Cancelar" onAction="#alPresionarCancelar"/> <!-- TODO IMPLEMENTAR-->
-        <Button text="Guardar" onAction="#alPresionarGuardar"/> <!-- TODO IMPLEMENTAR-->
+        <Button text="Guardar" onAction="#alPresionarGuardar" styleClass="boton-agregar-ramo"/> <!-- TODO IMPLEMENTAR-->
+        <Button text="Cancelar" onAction="#alPresionarCancelar" styleClass="boton-cancelar"/> <!-- TODO IMPLEMENTAR-->
     </HBox>
 
 </VBox>

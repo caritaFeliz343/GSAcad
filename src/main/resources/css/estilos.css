@@ -136,3 +136,34 @@
         -fx-background-color: #383741;
         -fx-text-fill: #bdbdbd;
     }
+    .dialogo .color-picker {
+        -fx-background-color: #2C2B33;
+        -fx-background-insets: 0;
+        -fx-background-radius: 8px;
+        -fx-cursor: hand;
+    }
+    .dialogo .color-picker .color-picker-label {
+        -fx-text-fill: #FFFFFF;
+    }
+    .dialogo .color-picker .arrow-button .arrow {
+    -fx-background-color: #FFFFFF;
+    }
+    .color-palette-region,
+    .color-palette {
+        -fx-background: #212026;
+        -fx-background-color: #212026;
+    }
+
+    .color-palette-region .hyperlink,
+    .color-palette .hyperlink {
+        -fx-text-fill: #FFFFFF;
+    }
+    .boton-cancelar{
+        -fx-background-color: #28222f;
+        -fx-text-fill: -text;
+        -fx-font-size: 16px;
+        -fx-background-radius: 8px;
+        -fx-alignment: center;
+        -fx-cursor: hand;
+        -fx-max-height: 50px;
+    }
