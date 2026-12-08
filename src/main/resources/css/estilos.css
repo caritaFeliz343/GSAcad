@@ -167,3 +167,15 @@
         -fx-cursor: hand;
         -fx-max-height: 50px;
     }
+
+    .dialogo .toggle-button{
+        -fx-background-color: #2C2B33;
+        -fx-background-radius: 8px;
+        -fx-text-fill: #AFADB1;
+        -fx-cursor: hand;
+    }
+
+    .dialogo .toggle-button:selected {
+        -fx-background-color: #6100E0;
+        -fx-text-fill: #FFFFFF;
+    }

@@ -7,6 +7,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.control.ColorPicker?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 
 <VBox spacing="16.0"
       prefWidth="360.0"
@@ -22,21 +24,47 @@
         <Insets top="24.0" right="24.0" bottom="24.0" left="24.0"/>
     </padding>
 
-    <Label text="Nuevo ramo"
+    <Label text="Ingrese los datos del ramo"
            styleClass="titulo-ramos"
            style="-fx-font-size: 18px;"/>
 
-
+    <!--Cosas del titulo del ramo-->
+    <Label text="Nombre"
+           styleClass="titulo-ramos"
+           style="-fx-font-size: 12px;"/>
     <TextField fx:id="campoNombre" promptText="Ej: Cálculo I" styleClass="dialogoFondoInput"/>
+
+    <!--Cosas de la prioridad-->
+    <Label text="Prioridad"
+           styleClass="titulo-ramos"
+           style="-fx-font-size: 12px;"
+    />
+    <HBox alignment="CENTER_LEFT" spacing="12.0">
+        <fx:define>
+            <ToggleGroup fx:id="grupoPrioridad"/>
+        </fx:define>
+
+        <HBox spacing="8.0" HBox.hgrow="ALWAYS">
+            <ToggleButton text="Baja"  userData="1" toggleGroup="$grupoPrioridad"
+                          onAction="#alPresionarPrioridad"
+                          HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <ToggleButton text="Media" userData="2" toggleGroup="$grupoPrioridad"
+                          onAction="#alPresionarPrioridad"
+                          HBox.hgrow="ALWAYS" maxWidth="Infinity" selected="true"/>
+            <ToggleButton text="Alta"  userData="3" toggleGroup="$grupoPrioridad"
+                          onAction="#alPresionarPrioridad"
+                          HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        </HBox>
+    </HBox>
+
+    <!--Cosas del color-->
     <Label text="Color"
            styleClass="titulo-ramos"
-           style="-fx-font-size: 18px;"
+           style="-fx-font-size: 12px;"
     />
-
     <ColorPicker fx:id="selectorColor"
                  maxWidth="Infinity"
     />
-
 
     <HBox spacing="12.0" alignment="CENTER_RIGHT">
         <Button text="Guardar" onAction="#alPresionarGuardar" styleClass="boton-agregar-ramo"/> <!-- TODO IMPLEMENTAR-->
