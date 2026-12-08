@@ -46,7 +46,7 @@
 
 .boton-nav {
     -fx-background-color: transparent;
-    -fx-background-radius: 10px;
+    -fx-background-radius: 8px;
     -fx-padding: 8px;
     -fx-cursor: hand;
 }
@@ -121,4 +121,13 @@
     .contenedor-hoy {
         -fx-background-color: -surface;
         -fx-text: "Hoy";
+    }
+
+    .overlay{
+        -fx-background-color: rgb(0, 0 ,0 , 0.6);
+    }
+
+    .dialogo{
+        -fx-background-color: -surface-raised;
+        -fx-background-radius: 8px;
     }
