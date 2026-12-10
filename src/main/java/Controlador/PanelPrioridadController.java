@@ -1,4 +1,4 @@
-package main.java.Controlador;
+package Controlador;
 
 public class PanelPrioridadController {
 }

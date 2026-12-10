@@ -1,4 +1,4 @@
-package main.java.Modelo;
+package Modelo;
 
 public enum TipoActividad {
     EVALUACION,

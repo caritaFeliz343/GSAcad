@@ -9,7 +9,8 @@
     -text-muted: #afadb1;
     -icon-muted: #554F68;
     -icon-active: #6100E0;
-    -icon-hover: #7D5C9B;
+    -icon-hover: rgb(213,182,245,0.5);
+    -background-hover: rgb(125,92,155,0.5);
 }
 
 .fondo-principal {
@@ -22,7 +23,7 @@
 }
 
 .titulo-ramos {
-    -fx-text-fill: -text;
+    -fx-text-fill: #ffffff;
     -fx-font-size: 40px;
     -fx-font-weight: bold;
 }
@@ -38,15 +39,15 @@
 
 /*ESTILO DE BARRA DE NAVEGACION */
 .barra-navegacion {
-    -fx-background-color: -surface;
+    -fx-background-color: #17161a;
     -fx-background-radius: 8px;
     -fx-padding: 22px 8px;
 }
 
 
 .boton-nav {
-    -fx-background-color: transparent;
-    -fx-background-radius: 10px;
+    -fx-background-color: rgb(100,100,100,0.1);
+    -fx-background-radius: 8px;
     -fx-padding: 8px;
     -fx-cursor: hand;
 }
@@ -57,7 +58,7 @@
 }
 
 .boton-nav:hover {
-    -fx-background-color: -icon-hover;
+    -fx-background-color: -background-hover;
 }
 
 .boton-nav:hover .icono-nav {
@@ -66,7 +67,7 @@
 
 
 .boton-nav-activo .icono-nav {
-    -fx-icon-color: -icon-active;
+    -fx-icon-color: #ffffff;
 }
 
 .calendario {
@@ -121,4 +122,60 @@
     .contenedor-hoy {
         -fx-background-color: -surface;
         -fx-text: "Hoy";
+    }
+
+    .overlay{
+        -fx-background-color: rgb(0, 0 ,0 , 0.6);
+    }
+
+    .dialogo{
+        -fx-background-color: #151417;
+        -fx-background-radius: 8px;
+    }
+    .dialogoFondoInput{
+        -fx-background-color: #383741;
+        -fx-text-fill: #bdbdbd;
+    }
+    .dialogo .color-picker {
+        -fx-background-color: #2C2B33;
+        -fx-background-insets: 0;
+        -fx-background-radius: 8px;
+        -fx-cursor: hand;
+    }
+    .dialogo .color-picker .color-picker-label {
+        -fx-text-fill: #FFFFFF;
+    }
+    .dialogo .color-picker .arrow-button .arrow {
+    -fx-background-color: #FFFFFF;
+    }
+    .color-palette-region,
+    .color-palette {
+        -fx-background: #212026;
+        -fx-background-color: #212026;
+    }
+
+    .color-palette-region .hyperlink,
+    .color-palette .hyperlink {
+        -fx-text-fill: #FFFFFF;
+    }
+    .boton-cancelar{
+        -fx-background-color: #28222f;
+        -fx-text-fill: -text;
+        -fx-font-size: 16px;
+        -fx-background-radius: 8px;
+        -fx-alignment: center;
+        -fx-cursor: hand;
+        -fx-max-height: 50px;
+    }
+
+    .dialogo .toggle-button{
+        -fx-background-color: #2C2B33;
+        -fx-background-radius: 8px;
+        -fx-text-fill: #AFADB1;
+        -fx-cursor: hand;
+    }
+
+    .dialogo .toggle-button:selected {
+        -fx-background-color: #6100E0;
+        -fx-text-fill: #FFFFFF;
     }
