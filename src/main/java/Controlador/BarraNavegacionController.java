@@ -6,14 +6,14 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.VBox;
 
 public class BarraNavegacionController {
-    public static final String VISTA_PRIORIDAD = "PanelPrioridad";
+    public static final String PANEL_RAMOS = "PanelRamos";
     public static final String VISTA_CALENDARIO = "PanelCalendario";
-    public static final String VISTA_HOY = "PanelHoy";
+    public static final String PANEL_PRIORIDAD = "PanelPrioridad";
     public VBox barra;
 
-    @FXML private ToggleButton btnPrioridad;
+    @FXML private ToggleButton btnRamos;
     @FXML private ToggleButton btnCalendario;
-    @FXML private ToggleButton btnHoy;
+    @FXML private ToggleButton btnPrioridad;
 
     private Consumer<String> alElegirVista;
 
@@ -23,8 +23,8 @@ public class BarraNavegacionController {
     }
 
     @FXML
-    private void alPresionarPrioridad() {
-        elegir(btnPrioridad, VISTA_PRIORIDAD);
+    private void alPresionarRamos() {
+        elegir(btnRamos, PANEL_RAMOS);
     }
 
     @FXML
@@ -33,8 +33,8 @@ public class BarraNavegacionController {
     }
 
     @FXML
-    private void alPresionarHoy() {
-        elegir(btnHoy, VISTA_HOY);
+    private void alPresionarPrioridad() {
+        elegir(btnPrioridad, PANEL_PRIORIDAD);
     }
 
     private void elegir(ToggleButton boton, String vista) {

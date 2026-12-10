@@ -36,50 +36,6 @@
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
         </padding>
 
-        <fx:include source="PanelCalendario.fxml"/>
-
-
-        <!-- CONTENEDOR 2: Panel Lateral de Ramos / Tareas (Centro-Izquierda) -->
-        <VBox minWidth="260.0"
-              maxWidth="280.0"
-              spacing="20.0"
-              alignment="CENTER_RIGHT">
-
-            <HBox.margin>
-                <Insets left="25.0" />
-            </HBox.margin>
-
-            <VBox fx:id="contenedorLateral"
-                  spacing="24.0"
-                  prefHeight="590.0"
-                  styleClass="contenedor-ramos">
-
-                <padding>
-                    <Insets top="40.0"
-                            right="24.0"
-                            bottom="20.0"
-                            left="24.0"/>
-                </padding>
-
-                <Button fx:id="btnAgregarRamo"
-                        onAction="#alPresionarAgregarRamo"
-                        text="Agregar Ramo"
-                        prefHeight="60.0"
-                        maxWidth="Infinity"
-                        graphicTextGap="12.0"
-                        styleClass="boton-agregar-ramo">
-
-                    <graphic>
-                        <FontIcon iconLiteral="mdi2p-plus-circle"
-                                  iconSize="26"
-                                  styleClass="icono-agregar-ramo"/>
-                    </graphic>
-
-                </Button>
-
-            </VBox>
-
-        </VBox>
     </StackPane>
 </HBox>
 </StackPane>

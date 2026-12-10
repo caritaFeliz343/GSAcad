@@ -18,7 +18,7 @@
     </fx:define>
 
     <!-- Prioridad -->
-    <ToggleButton fx:id="btnPrioridad" styleClass="boton-nav" onAction="#alPresionarPrioridad" toggleGroup="$grupo">
+    <ToggleButton fx:id="btnRamos" styleClass="boton-nav" onAction="#alPresionarRamos" toggleGroup="$grupo">
         <graphic>
             <FontIcon iconLiteral="mdi2f-format-list-bulleted-type" iconSize="32" selectionFill="#392f2f" styleClass="icono-nav" />
         </graphic>
@@ -32,7 +32,7 @@
     </ToggleButton>
 
     <!--Tareas -->
-    <ToggleButton fx:id="btnHoy" styleClass="boton-nav" onAction="#alPresionarHoy" toggleGroup="$grupo">
+    <ToggleButton fx:id="btnPrioridad" styleClass="boton-nav" onAction="#alPresionarPrioridad" toggleGroup="$grupo">
         <graphic>
             <FontIcon iconLiteral="mdi2c-checkbox-marked-outline" iconSize="32" styleClass="icono-nav" />
         </graphic>
