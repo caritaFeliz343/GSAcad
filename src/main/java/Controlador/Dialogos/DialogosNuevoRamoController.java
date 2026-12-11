@@ -1,5 +1,6 @@
 package Controlador.Dialogos;
 
+import Modelo.PrioridadRamo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ColorPicker;
@@ -12,14 +13,12 @@ public class DialogosNuevoRamoController
 {
     @FXML
     private TextField campoNombre;
-
-    private Runnable alCerrar;
-
     @FXML
     private ColorPicker selectorColor;
-
     @FXML
     private ToggleGroup grupoPrioridad;
+
+    private Runnable alCerrar;
 
     @FXML
     private void initialize()
@@ -41,7 +40,7 @@ public class DialogosNuevoRamoController
     private void alPresionarGuardar()
     {
         // TODO IMPLEMENTAR
-        int prioridadSeleccionada = obtenerPrioridad();
+        PrioridadRamo prioridadSeleccionada = obtenerPrioridad();
         System.out.println("prioridadSeleccionada: " + prioridadSeleccionada);
         System.out.println("GUARDADO DEBUG IMPLEMENTAME!!!!!!!!");
         System.out.println("Color: " + colorAHex(selectorColor.getValue()));
@@ -72,8 +71,9 @@ public class DialogosNuevoRamoController
         }
     }
 
-    private int obtenerPrioridad()
+    private PrioridadRamo obtenerPrioridad()
     {
-        return Integer.parseInt((String) grupoPrioridad.getSelectedToggle().getUserData());
+        String nombre = (String) grupoPrioridad.getSelectedToggle().getUserData();
+        return PrioridadRamo.valueOf(nombre);
     }
 }
