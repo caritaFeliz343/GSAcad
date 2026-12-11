@@ -21,7 +21,7 @@ public class PanelRamosController {
     private void alPresionarAgregarRamo() {
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/Vista/Dialogos/DialogoNuevoRamo.fxml"));
+                    getClass().getResource("/Vista/PanelRamos/DialogoNuevoRamo.fxml"));
             Parent tarjeta = loader.load();
 
             if (tarjeta instanceof Region r) {

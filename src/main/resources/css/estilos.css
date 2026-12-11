@@ -209,7 +209,7 @@
     -fx-cursor: hand;
 }
 .btn-agregar:hover {
-    -fx-background-color: #8f1fff;
+    -fx-background-color: -icon-hover;
 }
 .icono-mas {
     -fx-text-fill: #7a00e6;
