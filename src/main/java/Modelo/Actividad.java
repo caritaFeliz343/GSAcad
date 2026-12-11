@@ -4,7 +4,13 @@ import java.time.LocalDate;
 
 public class Actividad {
 
-	public Actividad(String nombre, int prioridad, LocalDate fecha, TipoActividad tipoActividad)
+	private String nombre;
+	private PrioridadRamo prioridad;
+	private LocalDate fecha;
+	private boolean completado = false;
+	private TipoActividad tipoActividad;
+
+	public Actividad(String nombre, PrioridadRamo prioridad, LocalDate fecha, TipoActividad tipoActividad)
 	{
 		this.nombre = nombre;
 		this.prioridad = prioridad;
@@ -12,17 +18,12 @@ public class Actividad {
 		this.tipoActividad = tipoActividad;
 	}
 
-	private String nombre;
-	private int prioridad;
-	private LocalDate fecha;
-	private boolean completado = false;
-	private TipoActividad tipoActividad;
 
 	public String getNombreActividad()
 	{
 		return nombre;
 	}
-	public int getPrioridad()
+	public PrioridadRamo getPrioridad()
 	{
 		return prioridad;
 	}
