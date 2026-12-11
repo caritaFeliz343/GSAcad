@@ -1,19 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.GridPane?>
 
-<StackPane xmlns="http://javafx.com/javafx/21"
+<StackPane fx:id="raiz"
+           xmlns="http://javafx.com/javafx/21"
            xmlns:fx="http://javafx.com/fxml/1"
            fx:controller="Controlador.PanelCalendarioController">
 
-    <GridPane fx:id="contenedorCalendario"
-              maxHeight="Infinity"
-              maxWidth="Infinity"
-              alignment="CENTER"
-              styleClass="calendario"/>
+    <VBox spacing="14" styleClass="calendario-root">
+        <padding>
+            <Insets top="30" right="50" bottom="30" left="50"/>
+        </padding>
 
+        <!-- Título de la vista -->
+        <Label text="Calendario" styleClass="titulo-vista"/>
+
+        <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+            <!-- Contenedor gris izquierdo: calendario -->
+            <VBox spacing="14" styleClass="panel-gris" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="18" right="20" bottom="18" left="20"/>
+                </padding>
+
+                <!-- Encabezado: mes y flechas -->
+                <HBox fx:id="encabezadoCalendario" alignment="CENTER_LEFT" spacing="10">
+                    <Button fx:id="btnMesAnterior" text="‹" styleClass="btn-flecha"
+                          />      <!--TODO PONER ON ACTION -->
+                    <Label fx:id="lblMes" text="Septiembre 2026" styleClass="titulo-panel"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnMesSiguiente" text="›" styleClass="btn-flecha"
+                          />  <!--TODO PONER ON ACTION -->
+                </HBox>
+
+                <!-- Aquí tu código genera los días -->
+                <GridPane fx:id="contenedorCalendario"
+                          maxHeight="Infinity"
+                          maxWidth="Infinity"
+                          alignment="CENTER"
+                          styleClass="calendario"
+                          VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <!-- Contenedor gris derecho: próximas evaluaciones -->
+            <VBox spacing="14" styleClass="panel-gris"
+                  minWidth="260" prefWidth="300" maxWidth="300">
+                <padding>
+                    <Insets top="18" right="20" bottom="18" left="20"/>
+                </padding>
+
+                <!-- Encabezado -->
+                <HBox fx:id="encabezadoEvaluaciones" alignment="CENTER">
+                    <Label text="Próximas evaluaciones" styleClass="titulo-panel"/>
+                </HBox>
+
+                <!-- Zona scrolleable -->
+                <ScrollPane fx:id="scrollEvaluaciones" fitToWidth="true"
+                            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                            styleClass="scroll-tarjetas" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="contenedorEvaluaciones" spacing="12"
+                              styleClass="contenedor-tarjetas"/>
+                    </content>
+                </ScrollPane>
+            </VBox>
+        </HBox>
+    </VBox>
 </StackPane>

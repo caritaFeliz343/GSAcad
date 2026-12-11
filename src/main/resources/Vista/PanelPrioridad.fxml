@@ -1,18 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.control.Button?>
-<VBox fx:id="panelPrioridad" HBox.hgrow="ALWAYS" maxHeight="Infinity"
-      styleClass="contenedor-prioridad" stylesheets="@../css/estilos.css"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
 
-    <Button text="PanelPrioridad"/>
+<StackPane fx:id="raiz"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="Controlador.PanelPrioridadController">
 
+    <VBox spacing="14" styleClass="prioridad-root">
+        <padding>
+            <Insets top="30" right="50" bottom="30" left="50"/>
+        </padding>
 
-    <HBox.margin>
-        <Insets left="25.0" />
-    </HBox.margin>
+        <!-- Título de la vista -->
+        <Label text="Prioridad" styleClass="titulo-vista"/>
 
-</VBox>
+        <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+            <!-- Columna: Por Hacer -->
+            <VBox spacing="14" styleClass="panel-gris" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="18" right="16" bottom="18" left="16"/>
+                </padding>
+                <Label text="Por Hacer" maxWidth="Infinity" alignment="CENTER"
+                       styleClass="titulo-panel"/>
+                <ScrollPane fx:id="scrollPorHacer" fitToWidth="true"
+                            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                            styleClass="scroll-tarjetas" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="contenedorPorHacer" spacing="12"
+                              styleClass="contenedor-tarjetas"/>
+                    </content>
+                </ScrollPane>
+            </VBox>
+
+            <!-- Columna: En Proceso -->
+            <VBox spacing="14" styleClass="panel-gris" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="18" right="16" bottom="18" left="16"/>
+                </padding>
+                <Label text="En Proceso" maxWidth="Infinity" alignment="CENTER"
+                       styleClass="titulo-panel"/>
+                <ScrollPane fx:id="scrollEnProceso" fitToWidth="true"
+                            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                            styleClass="scroll-tarjetas" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="contenedorEnProceso" spacing="12"
+                              styleClass="contenedor-tarjetas"/>
+                    </content>
+                </ScrollPane>
+            </VBox>
+
+            <!-- Columna: Completado -->
+            <VBox spacing="14" styleClass="panel-gris" HBox.hgrow="ALWAYS">
+                <padding>
+                    <Insets top="18" right="16" bottom="18" left="16"/>
+                </padding>
+                <Label text="Completado" maxWidth="Infinity" alignment="CENTER"
+                       styleClass="titulo-panel"/>
+                <ScrollPane fx:id="scrollCompletado" fitToWidth="true"
+                            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                            styleClass="scroll-tarjetas" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="contenedorCompletado" spacing="12"
+                              styleClass="contenedor-tarjetas"/>
+                    </content>
+                </ScrollPane>
+            </VBox>
+        </HBox>
+    </VBox>
+</StackPane>

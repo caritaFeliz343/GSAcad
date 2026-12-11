@@ -24,15 +24,9 @@ public class VentanaPrincipalController
     @FXML
     private BarraNavegacionController barraController;
 
-    @FXML
-    private Button btnAgregarRamo;
-
-    @FXML
-    private StackPane raiz;
 
 
     private String vistaActual;
-
     private final Map<String, Node> vistas = new HashMap<>();
     private final Map<String, Object> controladoresDeVista = new HashMap<>();
 
@@ -79,26 +73,6 @@ public class VentanaPrincipalController
         }
     }
 
-    @FXML
-    private void alPresionarAgregarRamo()
-    {
-        try
-        {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Vista/Dialogos/DialogoNuevoRamo.fxml"));
-            Parent tarjeta = loader.load();
 
-            StackPane overlay = new StackPane(tarjeta);
-            overlay.getStyleClass().add("overlay");
-
-            DialogosNuevoRamoController controller = loader.getController();
-            controller.setAlCerrar(()-> raiz.getChildren().remove(overlay));
-
-            raiz.getChildren().add(overlay);
-
-        } catch (IOException e)
-        {
-            throw new IllegalStateException("No se pudo abrir el diálogo", e);
-        }
-    }
 }
 
