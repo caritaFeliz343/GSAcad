@@ -6,7 +6,7 @@ public class Ramo {
 
 	private String nombre;
 	private ArrayList<Actividad> actividades;
-	public Ramo(String nombre) {
+	public Ramo(String nombre, PrioridadRamo prioridad, String colorHex) {
 		this.nombre = nombre;
 		this.actividades = new ArrayList<>();
 	}
