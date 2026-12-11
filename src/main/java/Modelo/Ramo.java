@@ -49,8 +49,8 @@ public class Ramo {
 		actividades.add(actividad);
 	}
 
-	public void eliminarActvidad(int index) {
-		actividades.remove(index);
+	public void eliminarActividad(Actividad actividad) {
+		actividades.remove(actividad);
 	}
 
 }
