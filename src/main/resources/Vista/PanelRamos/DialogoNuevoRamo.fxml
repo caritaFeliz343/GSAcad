@@ -15,7 +15,7 @@
       maxWidth="-Infinity"
       maxHeight="-Infinity"
       styleClass="dialogo"
-      stylesheets="@../../css/estilos.css"
+      stylesheets="@../../css/PanelRamos/DialogoNuevoRamo.css"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="Controlador.Dialogos.DialogosNuevoRamoController">

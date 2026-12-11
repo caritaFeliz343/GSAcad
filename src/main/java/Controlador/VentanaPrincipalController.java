@@ -47,10 +47,16 @@ public class VentanaPrincipalController
 
     private Node cargarVista(String nombre)
     {
-        URL ubicacion = getClass().getResource("/Vista/" + nombre + ".fxml");
+        URL ubicacion = getClass().getResource("/Vista/" + nombre + "/" + nombre + ".fxml");
+
         if (ubicacion == null)
         {
-            throw new IllegalStateException("No existe el archivo /vista/" + nombre + ".fxml");
+            ubicacion = getClass().getResource("/Vista/" + nombre + ".fxml");
+        }
+
+        if (ubicacion == null)
+        {
+            throw new IllegalStateException("No existe el archivo FXML para la vista: " + nombre);
         }
         try
         {

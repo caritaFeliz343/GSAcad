@@ -10,7 +10,8 @@
 <StackPane fx:id="raiz"
            xmlns="http://javafx.com/javafx/21"
            xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="Controlador.PanelPrioridadController">
+           fx:controller="Controlador.PanelPrioridadController"
+           stylesheets="@../../css/PanelPrioridad/PanelPrioridad.css">
 
     <VBox spacing="14" styleClass="prioridad-root">
         <padding>
