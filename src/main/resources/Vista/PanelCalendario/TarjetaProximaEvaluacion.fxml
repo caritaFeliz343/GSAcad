@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox fx:id="tarjeta" spacing="14" maxWidth="Infinity"
+      styleClass="tarjeta-evaluacion"
+      stylesheets="@/css/PanelCalendario/TrajetaProximaEvaluacion.css"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1">
+    <!-- No se de momento que controaldor controla esta tarjeta -->
+
+    <padding>
+        <Insets top="10" right="14" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Fecha: se llena desde el controlador -->
+    <VBox fx:id="bloqueFecha" alignment="CENTER"
+          minWidth="48" prefWidth="48" maxWidth="48"
+          styleClass="bloque-fecha">
+        <Label fx:id="lblDia" styleClass="fecha-dia"/>
+        <Label fx:id="lblMes" styleClass="fecha-mes"/>
+    </VBox>
+
+    <!-- Textos: se llenan desde el controlador -->
+    <VBox spacing="4" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" minWidth="0">
+        <Label fx:id="lblTitulo" wrapText="true" maxWidth="Infinity"
+               minHeight="-Infinity" styleClass="evaluacion-titulo"/>
+        <Label fx:id="lblRamo" wrapText="true" maxWidth="Infinity"
+               minHeight="-Infinity" styleClass="evaluacion-ramo"/>
+    </VBox>
+</HBox>

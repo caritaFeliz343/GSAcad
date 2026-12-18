@@ -1,0 +1,19 @@
+.root {
+    -bg: #0D0D0D;
+    -surface: #17161A;
+    -surface-raised: #212026;
+    -primary: #6100E0;
+    -primary-hover: #4C22C8;
+    -disabled: #766C91;
+    -text: #FFFFFF;
+    -text-muted: #afadb1;
+    -icon-muted: #554F68;
+    -icon-active: #6100E0;
+    -icon-hover: rgb(213,182,245,0.5);
+    -background-hover: rgb(125,92,155,0.5);
+}
+
+.fondo-principal {
+    -fx-background-color: -bg;
+}
+

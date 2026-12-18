@@ -1,0 +1,35 @@
+.tarjeta-tarea {
+    -fx-background-color: #151418;
+    -fx-background-radius: 8;
+}
+
+.tarea-titulo {
+    -fx-text-fill: white;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.tarea-dato {
+    -fx-text-fill: #cfcdd6;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 10px;
+}
+
+/* Botón X */
+.btn-eliminar-tarea {
+    -fx-background-color: #2e2d35;
+    -fx-background-radius: 6;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+.btn-eliminar-tarea:hover {
+    -fx-background-color: #3b3a44;
+}
+
+.icono-x {
+    -fx-fill: transparent;
+    -fx-stroke: #e6e4ec;
+    -fx-stroke-width: 1.6;
+    -fx-stroke-line-cap: round;
+}

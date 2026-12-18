@@ -1,0 +1,61 @@
+.tarjeta-ramo {
+    -fx-background-color: #232229;
+    -fx-background-radius: 8;
+}
+
+.ramo-barra {
+    -fx-background-color: #5200d6;
+    -fx-background-radius: 8 0 0 8;
+}
+
+.ramo-encabezado {
+    -fx-cursor: hand;
+}
+
+.ramo-nombre {
+    -fx-text-fill: white;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 15px;
+}
+
+.ramo-subtitulo {
+    -fx-text-fill: white;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+/* Filas de evaluaciones y tareas */
+.ramo-item {
+    -fx-text-fill: #d6d3dc;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 11px;
+}
+
+.ramo-item-dato {
+    -fx-text-fill: #d6d3dc;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 11px;
+}
+
+.ramo-item-completada {
+    -fx-text-fill: #6ee7c0;
+    -fx-font-style: italic;
+}
+
+/* Botón editar */
+.btn-editar-ramo {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+.icono-editar {
+    -fx-fill: transparent;
+    -fx-stroke: #8a5fb8;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+.btn-editar-ramo:hover .icono-editar {
+    -fx-stroke: #b58be3;
+}
