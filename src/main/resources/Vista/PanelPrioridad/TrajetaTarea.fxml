@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<HBox fx:id="tarjeta" spacing="10" alignment="CENTER_LEFT"
+      minWidth="200" prefWidth="200" maxWidth="200"
+      styleClass="prio-tarjeta"
+      stylesheets="@../../css/PanelPrioridad/PanelPrioridad.css"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controlador.PanelPrioridadController">
+
+    <padding>
+        <Insets top="6" right="12" bottom="6" left="6"/>
+    </padding>
+
+    <StackPane fx:id="barraColor" minWidth="14" prefWidth="14" maxWidth="14"
+               styleClass="prio-barra">
+        <VBox alignment="CENTER" spacing="2" mouseTransparent="true">
+            <Circle radius="1" styleClass="prio-punto"/>
+            <Circle radius="1" styleClass="prio-punto"/>
+            <Circle radius="1" styleClass="prio-punto"/>
+        </VBox>
+    </StackPane>
+
+    <VBox spacing="5" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" minWidth="0">
+        <padding>
+            <Insets top="6" bottom="6"/>
+        </padding>
+        <Label fx:id="lblTitulo" wrapText="true" maxWidth="Infinity"
+               minHeight="-Infinity" styleClass="prio-titulo"/>
+        <Label fx:id="lblRamo" wrapText="true" maxWidth="Infinity"
+               minHeight="-Infinity" styleClass="prio-ramo"/>
+    </VBox>
+</HBox>
