@@ -38,6 +38,20 @@
     -fx-max-height: 50px;
 }
 
+.boton-agregar{
+    -fx-background-color: -primary;
+    -fx-text-fill: -text;
+    -fx-font-size: 16px;
+    -fx-background-radius: 8px;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+    -fx-max-height: 50px;
+}
+
+.boton-agregar:hover {
+    -fx-background-color: #391999;
+}
+
 .dialogo .toggle-button{
     -fx-background-color: #2C2B33;
     -fx-background-radius: 8px;
@@ -49,4 +63,5 @@
     -fx-background-color: #6100E0;
     -fx-text-fill: #FFFFFF;
 }
+
 
