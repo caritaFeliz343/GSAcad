@@ -34,7 +34,6 @@ public class DialogoNuevaActividadController {
 
     private TipoActividad tipo;
     private Consumer<Actividad> alGuardar;
-
     @FXML
     private Label lblTitulo;
 
@@ -155,6 +154,12 @@ public class DialogoNuevaActividadController {
         PrioridadRamo prioridad = PrioridadRamo.valueOf(valor);
 
         guardarActividad(nombre, prioridad, fecha);
+    }
+
+    @FXML
+    private void alPresionarCancelar()
+    {
+        cerrarDialogo();
     }
 
     private void mostrarError(String mensaje) {
