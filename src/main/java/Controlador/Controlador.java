@@ -1,26 +1,32 @@
 package Controlador;
 
 import Modelo.Actividad;
+import Modelo.GestorAcademico;
+import Modelo.PrioridadRamo;
 import Modelo.Ramo;
 
 import java.util.List;
 
 public class Controlador {
 
+	private final GestorAcademico gestor = new GestorAcademico();
+
 	public void iniciar() {
 		// TODO - implement Controlador.iniciar
 		throw new UnsupportedOperationException();
 	}
 
-	/**
-	 * 
-	 * @param nombre
-	 */
-	public void agregarRamo(String nombre) {
-		// TODO - implement Controlador.agregarRamo
-		throw new UnsupportedOperationException();
+
+	public void agregarRamo(String nombreRamo, PrioridadRamo prioridad, String colorHex)
+	{
+		Ramo ramoNuevo = new Ramo(nombreRamo, prioridad, colorHex);
+		gestor.agregarRamo(ramoNuevo);
 	}
 
+	public List<Ramo> obtenerRamos()
+	{
+		return gestor.getRamos();
+	}
 	/**
 	 * 
 	 * @param ramo
@@ -55,10 +61,6 @@ public class Controlador {
 		throw new UnsupportedOperationException();
 	}
 
-	public List<Ramo> getRamos() {
-		// TODO - implement Controlador.getRamos
-		throw new UnsupportedOperationException();
-	}
 
 	public List<Actividad> getActividadesPorPrioridad() {
 		// TODO - implement Controlador.getActividadesPorPrioridad
