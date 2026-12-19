@@ -79,7 +79,7 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
             );
 
             DialogoEditarRamoController ctrl = loader.getController();
-            ctrl.setRamo(ramo);
+            ctrl.configurar(ramo, raiz, controlador);
 
             StackPane overlay = new StackPane(dialogo);
             overlay.getStyleClass().add("overlay");
@@ -102,7 +102,7 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
     @Override
     public void alGuardarRamo(String nombre, PrioridadRamo prioridad, String colorHex) // datos recibidos de Dialogo[...]
     {
-        controlador.agregarRamo(nombre, prioridad, colorHex);
+        controlador.crearRamo(nombre, prioridad, colorHex);
         mostrarRamos();
     }
 
@@ -110,7 +110,7 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
     {
         contenedorTarjetas.getChildren().clear();
 
-        for (Ramo ramo : controlador.obtenerRamos())
+        for (Ramo ramo : controlador.obtenerListaRamos())
         {
             try
             {
