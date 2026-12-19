@@ -15,7 +15,7 @@
       stylesheets="@../../css/PanelRamos/TarjetaRamo.css"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controlador.PanelRamosController">
+      fx:controller="Controlador.TarjetaRamoController">
 
     <Region fx:id="barraColor" minWidth="18" prefWidth="18" maxWidth="18"
             styleClass="ramo-barra"/>

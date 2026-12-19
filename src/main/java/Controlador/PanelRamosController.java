@@ -2,12 +2,14 @@ package Controlador;
 
 import Controlador.Dialogos.DialogosNuevoRamoController;
 import Modelo.PrioridadRamo;
+import Modelo.Ramo;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 
 import java.io.IOException;
 
@@ -18,6 +20,9 @@ public class PanelRamosController implements IAlGuardarRamo
 
     @FXML
     private StackPane raiz;
+
+    @FXML
+    private VBox contenedorTarjetas;
 
     @FXML
     private void alPresionarAgregarRamo()
@@ -60,5 +65,33 @@ public class PanelRamosController implements IAlGuardarRamo
     public void alGuardarRamo(String nombre, PrioridadRamo prioridad, String colorHex) // datos recibidos de Dialogo[...]
     {
         System.out.println(nombre + " / " + prioridad + " / " + colorHex);
+        controlador.agregarRamo(nombre, prioridad, colorHex);
+        mostrarRamos();
+    }
+
+    private final Controlador controlador = new Controlador();
+
+    private void mostrarRamos()
+    {
+        contenedorTarjetas.getChildren().clear();
+
+        for (Ramo ramo : controlador.obtenerRamos())
+        {
+            try
+            {
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/Vista/PanelRamos/TarjetaRamo.fxml"));
+                Parent tarjeta = loader.load();
+
+                TarjetaRamoController ctrl = loader.getController();
+                ctrl.setRamo(ramo);
+
+                contenedorTarjetas.getChildren().add(tarjeta);
+            }
+            catch (IOException e)
+            {
+                throw new IllegalStateException("No se pudo cargar la tarjeta del ramo", e);
+            }
+        }
     }
 }
