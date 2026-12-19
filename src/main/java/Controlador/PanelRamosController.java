@@ -1,6 +1,7 @@
 package Controlador;
 
 import Controlador.Dialogos.DialogosNuevoRamoController;
+import Controlador.Dialogos.DialogoEditarRamoController;
 import Modelo.PrioridadRamo;
 import Modelo.Ramo;
 import javafx.fxml.FXML;
@@ -10,12 +11,12 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-
-import java.awt.event.ActionListener;
 import java.io.IOException;
 
 public class PanelRamosController implements IAlGuardarRamo, Actualizable
 {
+
+    private Controlador controlador;
     @FXML
     private Button btnAgregarRamo;
 
@@ -62,15 +63,48 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
         }
     }
 
+    private void alPresionarEditarRamo(Ramo ramo) {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/Vista/PanelRamos/DialogoEditarRamo.fxml"
+                    )
+            );
+
+            Region dialogo = loader.load();
+
+            dialogo.setMaxSize(
+                    Region.USE_PREF_SIZE,
+                    Region.USE_PREF_SIZE
+            );
+
+            DialogoEditarRamoController ctrl = loader.getController();
+            ctrl.setRamo(ramo);
+
+            StackPane overlay = new StackPane(dialogo);
+            overlay.getStyleClass().add("overlay");
+
+            overlay.setOnMouseClicked(event -> {
+                if (event.getTarget() == overlay) {
+                    raiz.getChildren().remove(overlay);
+                }
+            });
+
+            raiz.getChildren().add(overlay);
+
+        } catch (IOException e) {
+            throw new IllegalStateException(
+                    "No se pudo abrir el diálogo de edición", e
+            );
+        }
+    }
+
     @Override
     public void alGuardarRamo(String nombre, PrioridadRamo prioridad, String colorHex) // datos recibidos de Dialogo[...]
     {
-        System.out.println("[log]   :   "+nombre + " / " + prioridad + " / " + colorHex);
         controlador.agregarRamo(nombre, prioridad, colorHex);
         mostrarRamos();
     }
-
-    private Controlador controlador;
 
     private void mostrarRamos()
     {
@@ -86,6 +120,7 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
 
                 TarjetaRamoController ctrl = loader.getController();
                 ctrl.setRamo(ramo);
+                ctrl.setAlEditar(this::alPresionarEditarRamo);
 
                 contenedorTarjetas.getChildren().add(tarjeta);
             } catch (IOException e)
