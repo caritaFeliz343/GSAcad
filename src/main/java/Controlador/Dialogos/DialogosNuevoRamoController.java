@@ -1,5 +1,6 @@
 package Controlador.Dialogos;
 
+import Controlador.IAlGuardarRamo;
 import Modelo.PrioridadRamo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -20,11 +21,14 @@ public class DialogosNuevoRamoController
 
     private Runnable alCerrar;
 
+    private IAlGuardarRamo listener;
+
     @FXML
     private void initialize()
     {
 
     }
+
     public void setAlCerrar(Runnable accion)
     {
         this.alCerrar = accion;
@@ -36,16 +40,29 @@ public class DialogosNuevoRamoController
         cerrar();
     }
 
+    public void setListener(IAlGuardarRamo listener)
+    {
+        this.listener = listener;   // Consiste en que esto dice que esta clase puede ser escuchada, es decir, dice algo
+                                    // como es listener(naranja), asi tod o lo de listener(rojo) despues pasa a la clase que esta escuchando
+    }
+
     @FXML
     private void alPresionarGuardar()
     {
-        // TODO IMPLEMENTAR
+        String nombreRamo = campoNombre.getText().strip().toLowerCase();
+        if (nombreRamo.isEmpty())
+        {
+            throw new IllegalArgumentException("El nombre del ramo es obligatorio");
+        }
         PrioridadRamo prioridadSeleccionada = obtenerPrioridad();
-        System.out.println("prioridadSeleccionada: " + prioridadSeleccionada);
-        System.out.println("GUARDADO DEBUG IMPLEMENTAME!!!!!!!!");
-        System.out.println("Color: " + colorAHex(selectorColor.getValue()));
+        String colorRamo = colorAHex(selectorColor.getValue());
+
+        if (listener != null) {
+            listener.alGuardarRamo(nombreRamo, prioridadSeleccionada, colorRamo); // aqui mira que alguien si este escuchando primero, y despues guardea en listener(naranjo) lo que se indica
+        }
         cerrar();
     }
+
     private void cerrar()
     {
         if (alCerrar != null)
@@ -53,6 +70,7 @@ public class DialogosNuevoRamoController
             alCerrar.run();
         }
     }
+
     private String colorAHex(Color color)
     {
         return String.format("#%02X%02X%02X",
