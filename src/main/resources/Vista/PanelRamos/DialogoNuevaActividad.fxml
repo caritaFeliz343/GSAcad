@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="16.0"
+      prefWidth="360.0"
+      maxWidth="-Infinity"
+      maxHeight="-Infinity"
+      styleClass="dialogo"
+      stylesheets="@../../css/PanelRamos/DialogoNuevoRamo.css"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controlador.Dialogos.DialogoNuevaActividadController">
+
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <Label fx:id="lblTitulo"
+           styleClass="titulo-ramos"
+           style="-fx-font-size: 18px;"/>
+
+    <Label fx:id="lblNombre"
+           styleClass="titulo-ramos"
+           style="-fx-font-size: 12px;"/>
+
+    <TextField fx:id="campoNombre"
+               styleClass="dialogoFondoInput"/>
+
+
+    <Label text="Fecha"
+           styleClass="titulo-ramos"
+           style="-fx-font-size: 12px;"/>
+
+    <DatePicker fx:id="selectorFecha"
+                promptText="dd/mm/aaaa"
+                maxWidth="Infinity"/>
+
+    <Label text="Prioridad"
+           styleClass="titulo-ramos"
+           style="-fx-font-size: 12px;"/>
+
+    <HBox spacing="8" alignment="CENTER_LEFT">
+
+        <fx:define>
+            <ToggleGroup fx:id="grupoPrioridad"/>
+        </fx:define>
+
+        <ToggleButton text="Baja"
+                      userData="BAJA"
+                      toggleGroup="$grupoPrioridad"
+                      onAction="#alPresionarPrioridad"
+                      HBox.hgrow="ALWAYS"
+                      maxWidth="Infinity"/>
+
+        <ToggleButton text="Media"
+                      userData="MEDIA"
+                      toggleGroup="$grupoPrioridad"
+                      onAction="#alPresionarPrioridad"
+                      HBox.hgrow="ALWAYS"
+                      maxWidth="Infinity"
+                      selected="true"/>
+
+        <ToggleButton text="Alta"
+                      userData="ALTA"
+                      toggleGroup="$grupoPrioridad"
+                      onAction="#alPresionarPrioridad"
+                      HBox.hgrow="ALWAYS"
+                      maxWidth="Infinity"/>
+
+    </HBox>
+
+    <Label fx:id="lblError"
+           styleClass="texto-error"
+           wrapText="true"
+           visible="false"
+           managed="false"/>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Guardar"
+                onAction="#alPresionarGuardar"
+                styleClass="boton-agregar"/>
+    </HBox>
+
+</VBox>
