@@ -4,10 +4,7 @@ import Controlador.IAlGuardarRamo;
 import Modelo.PrioridadRamo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ColorPicker;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleButton;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 import javafx.scene.paint.Color;
 
 public class DialogosNuevoRamoController
@@ -18,6 +15,8 @@ public class DialogosNuevoRamoController
     private ColorPicker selectorColor;
     @FXML
     private ToggleGroup grupoPrioridad;
+    @FXML
+    private Label lblError;
 
     private Runnable alCerrar;
 
@@ -26,7 +25,8 @@ public class DialogosNuevoRamoController
     @FXML
     private void initialize()
     {
-
+        campoNombre.textProperty().addListener(
+                (observable, anterior, nuevo) -> ocultarError());
     }
 
     public void setAlCerrar(Runnable accion)
@@ -49,17 +49,22 @@ public class DialogosNuevoRamoController
     @FXML
     private void alPresionarGuardar()
     {
-        String nombreRamo = campoNombre.getText().strip().toLowerCase();
-        if (nombreRamo.isEmpty())
-        {
-            throw new IllegalArgumentException("El nombre del ramo es obligatorio");
-        }
+        String nombreRamo = campoNombre.getText().strip();
         PrioridadRamo prioridadSeleccionada = obtenerPrioridad();
         String colorRamo = colorAHex(selectorColor.getValue());
-
-        if (listener != null) {
-            listener.alGuardarRamo(nombreRamo, prioridadSeleccionada, colorRamo); // aqui mira que alguien si este escuchando primero, y despues guardea en listener(naranjo) lo que se indica
+        try
+        {
+            if (listener != null)
+            {
+                listener.alGuardarRamo(nombreRamo, prioridadSeleccionada, colorRamo);
+            }
         }
+        catch (IllegalArgumentException e)
+        {
+            mostrarError(e.getMessage());
+            return;
+        }
+
         cerrar();
     }
 
@@ -93,5 +98,17 @@ public class DialogosNuevoRamoController
     {
         String nombre = (String) grupoPrioridad.getSelectedToggle().getUserData();
         return PrioridadRamo.valueOf(nombre);
+    }
+
+    private void mostrarError(String mensaje)
+    {
+        lblError.setText(mensaje);
+        lblError.setVisible(true);
+        lblError.setManaged(true);
+    }
+    private void ocultarError()
+    {
+        lblError.setVisible(false);
+        lblError.setManaged(false);
     }
 }

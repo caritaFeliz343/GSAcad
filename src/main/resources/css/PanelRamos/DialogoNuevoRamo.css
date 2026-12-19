@@ -52,16 +52,20 @@
     -fx-background-color: #391999;
 }
 
-.dialogo .toggle-button{
+.dialogo .toggle-button {
     -fx-background-color: #2C2B33;
     -fx-background-radius: 8px;
     -fx-text-fill: #AFADB1;
     -fx-cursor: hand;
 }
 
-.dialogo .toggle-button {
+.dialogo .toggle-button:selected {
     -fx-background-color: #6100E0;
     -fx-text-fill: #FFFFFF;
+}
+.texto-error{
+    -fx-text-fill: #FF6B6B;
+    -fx-font-size: 12px;
 }
 
 
