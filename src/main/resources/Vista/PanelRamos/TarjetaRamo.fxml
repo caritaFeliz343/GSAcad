@@ -30,8 +30,7 @@
              >
             <Label fx:id="lblNombre" wrapText="true" styleClass="ramo-nombre"
                    HBox.hgrow="ALWAYS" maxWidth="Infinity" minHeight="-Infinity"/>
-            <Button fx:id="btnEditar" styleClass="btn-editar-ramo"
-                    ><!-- FALTA ACCION BOTON -->
+            <Button fx:id="btnEditar" styleClass="btn-editar-ramo" onAction="#alPresionarEditar">
                 <graphic>
                     <Group scaleX="0.85" scaleY="0.85">
                         <SVGPath styleClass="icono-editar"
