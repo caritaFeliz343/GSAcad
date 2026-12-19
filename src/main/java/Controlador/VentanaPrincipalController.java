@@ -24,6 +24,8 @@ public class VentanaPrincipalController
     @FXML
     private BarraNavegacionController barraController;
 
+    private final Controlador controlador = new Controlador();
+
 
 
     private String vistaActual;
@@ -63,6 +65,15 @@ public class VentanaPrincipalController
             FXMLLoader loader = new FXMLLoader(ubicacion);
             Node vista = loader.load();
             vistas.put(nombre, vista);
+
+            Object ctrl = loader.getController();
+            controladoresDeVista.put(nombre, ctrl);
+
+            if (ctrl instanceof Actualizable a)
+            {
+                a.setControlador(controlador);
+            }
+
             return vista;
         } catch (IOException e)
         {

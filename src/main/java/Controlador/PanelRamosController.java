@@ -11,9 +11,10 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 
+import java.awt.event.ActionListener;
 import java.io.IOException;
 
-public class PanelRamosController implements IAlGuardarRamo
+public class PanelRamosController implements IAlGuardarRamo, Actualizable
 {
     @FXML
     private Button btnAgregarRamo;
@@ -55,21 +56,21 @@ public class PanelRamosController implements IAlGuardarRamo
             raiz.getChildren().add(overlay);
 
 
-        }
-        catch (IOException e)
+        } catch (IOException e)
         {
             throw new IllegalStateException("No se pudo abrir el diálogo", e);
         }
     }
+
     @Override
     public void alGuardarRamo(String nombre, PrioridadRamo prioridad, String colorHex) // datos recibidos de Dialogo[...]
     {
-        System.out.println(nombre + " / " + prioridad + " / " + colorHex);
+        System.out.println("[log]   :   "+nombre + " / " + prioridad + " / " + colorHex);
         controlador.agregarRamo(nombre, prioridad, colorHex);
         mostrarRamos();
     }
 
-    private final Controlador controlador = new Controlador();
+    private Controlador controlador;
 
     private void mostrarRamos()
     {
@@ -87,11 +88,21 @@ public class PanelRamosController implements IAlGuardarRamo
                 ctrl.setRamo(ramo);
 
                 contenedorTarjetas.getChildren().add(tarjeta);
-            }
-            catch (IOException e)
+            } catch (IOException e)
             {
                 throw new IllegalStateException("No se pudo cargar la tarjeta del ramo", e);
             }
         }
+    }
+    @Override
+    public void setControlador(Controlador controlador)
+    {
+        this.controlador = controlador;
+    }
+
+    @Override
+    public void actualizar()
+    {
+        mostrarRamos();
     }
 }
