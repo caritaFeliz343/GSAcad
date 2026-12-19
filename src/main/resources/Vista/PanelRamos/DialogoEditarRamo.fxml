@@ -34,7 +34,7 @@
             <VBox spacing="16" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="0">
                 <!-- Zona fija: botón -->
                 <Button fx:id="btnAgregarEvaluacion" maxWidth="Infinity"
-                        styleClass="btn-agregar-item">
+                        styleClass="btn-agregar-item" onAction="#alPresionarAgregarEvaluacion">
                     <graphic>
                         <StackPane>
                             <Circle radius="7" fill="WHITE"/>
@@ -50,7 +50,7 @@
                             styleClass="scroll-tarjetas" VBox.vgrow="ALWAYS">
                     <content>
                         <VBox fx:id="contenedorEvaluaciones" spacing="12"
-                              styleClass="contenedor-tarjetas"/>
+                              styleClass="contenedor-tarjetas" alignment="TOP_CENTER"/>
                     </content>
                 </ScrollPane>
             </VBox>
@@ -59,7 +59,7 @@
             <VBox spacing="16" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="0">
                 <!-- Zona fija: botón -->
                 <Button fx:id="btnAgregarTarea" maxWidth="Infinity"
-                        styleClass="btn-agregar-item">
+                        styleClass="btn-agregar-item" onAction="#alPresionarAgregarTarea">
                     <graphic>
                         <StackPane>
                             <Circle radius="7" fill="WHITE"/>
@@ -75,7 +75,7 @@
                             styleClass="scroll-tarjetas" VBox.vgrow="ALWAYS">
                     <content>
                         <VBox fx:id="contenedorTareas" spacing="12"
-                              styleClass="contenedor-tarjetas"/>
+                              styleClass="contenedor-tarjetas" alignment="TOP_CENTER"/>
                     </content>
                 </ScrollPane>
             </VBox>
