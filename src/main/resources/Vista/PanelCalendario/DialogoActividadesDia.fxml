@@ -32,7 +32,6 @@
                 minHeight="0"
                 VBox.vgrow="ALWAYS"
                 hbarPolicy="NEVER"
-                vbarPolicy="AS_NEEDED"
                 styleClass="scroll-tarjetas">
 
         <content>
