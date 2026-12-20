@@ -34,34 +34,35 @@ public class DialogoEditarRamoController {
     private Region barraColor;
 
     @FXML
-    private void alPresionarAgregarTarea() {
-
+    private void alPresionarAgregarTarea()
+    {
         DialogoNuevaActividadController.abrir(
                 raiz,
                 controlador,
                 ramo,
                 TipoActividad.TAREA,
-                this::gestionarTarjetaActividad
+                actividad -> actualizarActividades()
         );
     }
 
     @FXML
-    private void alPresionarAgregarEvaluacion() {
-
+    private void alPresionarAgregarEvaluacion()
+    {
         DialogoNuevaActividadController.abrir(
                 raiz,
                 controlador,
                 ramo,
                 TipoActividad.EVALUACION,
-                this::gestionarTarjetaActividad
+                actividad -> actualizarActividades()
         );
     }
 
     private Ramo ramo;
     private Controlador controlador;
 
-    public void configurar(Ramo ramo, StackPane raiz, Controlador controlador) {
-
+    public void configurar(Ramo ramo, StackPane raiz,
+                           Controlador controlador)
+    {
         this.ramo = ramo;
         this.raiz = raiz;
         this.controlador = controlador;
@@ -72,9 +73,7 @@ public class DialogoEditarRamoController {
                 "-fx-background-color: " + ramo.getColorHex() + ";"
         );
 
-        for (Actividad actividad : ramo.getActividades()) {
-            gestionarTarjetaActividad(actividad);
-        }
+        actualizarActividades();
     }
     private void gestionarTarjetaActividad(Actividad actividad) {
 
@@ -113,6 +112,17 @@ public class DialogoEditarRamoController {
             throw new IllegalStateException(
                     "No se pudo cargar " + archivo, e
             );
+        }
+    }
+    private void actualizarActividades()
+    {
+        contenedorTareas.getChildren().clear();
+        contenedorEvaluaciones.getChildren().clear();
+
+        for (Actividad actividad :
+                controlador.obtenerActividadesRamo(ramo))
+        {
+            gestionarTarjetaActividad(actividad);
         }
     }
 }
