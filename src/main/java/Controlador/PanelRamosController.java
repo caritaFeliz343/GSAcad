@@ -154,7 +154,7 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
                 Parent tarjeta = loader.load();
 
                 TarjetaRamoController ctrl = loader.getController();
-                ctrl.setRamo(ramo);
+                ctrl.setRamo(ramo, controlador.obtenerActividadesRamo(ramo));
                 ctrl.setAlEditar(this::alPresionarEditarRamo);
                 ctrl.setAlEliminar(this::alPresionarEliminarRamo);
 

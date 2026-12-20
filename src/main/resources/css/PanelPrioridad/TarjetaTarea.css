@@ -31,3 +31,10 @@
 .prio-completada .prio-titulo {
     -fx-text-fill: #6ee7c0;
 }
+
+.prio-fecha {
+    -fx-text-fill: #795dcd;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
