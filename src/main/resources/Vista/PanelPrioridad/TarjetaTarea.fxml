@@ -13,7 +13,7 @@
       stylesheets="@../../css/PanelPrioridad/TarjetaTarea.css"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controlador.TarjetaPrioridadController">
+      fx:controller="Controlador.TarjetasPrioridadController">
 
     <padding>
         <Insets top="6" right="12" bottom="6" left="6"/>
@@ -28,13 +28,30 @@
         </VBox>
     </StackPane>
 
-    <VBox spacing="5" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" minWidth="0">
+    <VBox spacing="5" alignment="CENTER_LEFT"
+          HBox.hgrow="ALWAYS" minWidth="0">
+
         <padding>
             <Insets top="6" bottom="6"/>
         </padding>
-        <Label fx:id="lblTitulo" wrapText="true" maxWidth="Infinity"
-               minHeight="-Infinity" styleClass="prio-titulo"/>
-        <Label fx:id="lblRamo" wrapText="true" maxWidth="Infinity"
-               minHeight="-Infinity" styleClass="prio-ramo"/>
+
+        <Label fx:id="lblTitulo"
+               wrapText="true"
+               maxWidth="Infinity"
+               minHeight="-Infinity"
+               styleClass="prio-titulo"/>
+
+        <Label fx:id="lblRamo"
+               wrapText="true"
+               maxWidth="Infinity"
+               minHeight="-Infinity"
+               styleClass="prio-ramo"/>
+
+        <Label text="Tarea"
+               styleClass="prio-tipo-tarea"/>
+
+        <Label fx:id="lblFecha"
+               styleClass="prio-fecha"/>
+
     </VBox>
 </HBox>
