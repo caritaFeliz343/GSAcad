@@ -38,15 +38,107 @@
     -fx-max-height: 50px;
 }
 
-.dialogo .toggle-button{
+.boton-agregar{
+    -fx-background-color: -primary;
+    -fx-text-fill: -text;
+    -fx-font-size: 16px;
+    -fx-background-radius: 8px;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+    -fx-max-height: 50px;
+}
+
+.boton-agregar:hover {
+    -fx-background-color: #391999;
+}
+
+.dialogo .toggle-button {
     -fx-background-color: #2C2B33;
     -fx-background-radius: 8px;
     -fx-text-fill: #AFADB1;
     -fx-cursor: hand;
 }
 
-.dialogo .toggle-button {
+.dialogo .toggle-button:selected {
     -fx-background-color: #6100E0;
     -fx-text-fill: #FFFFFF;
 }
+.texto-error{
+    -fx-text-fill: #FF6B6B;
+    -fx-font-size: 12px;
+}
 
+#selectorFecha > .text-field {
+    -fx-background-color: #383741;
+    -fx-text-fill: #BDBDBD;
+    -fx-prompt-text-fill: #BDBDBD;
+}
+
+
+#selectorFecha .date-picker-popup {
+    -fx-base: #383741;
+    -fx-background: #383741;
+    -fx-control-inner-background: #383741;
+    -fx-selection-bar: #6100E0;
+}
+
+
+#selectorFecha .month-year-pane,
+#selectorFecha .calendar-grid {
+    -fx-background-color: #383741;
+}
+
+
+#selectorFecha .month-year-pane .label,
+#selectorFecha .date-cell {
+    -fx-text-fill: #BDBDBD;
+}
+
+
+#selectorFecha .day-cell.selected,
+#selectorFecha .day-cell:hover {
+    -fx-background-color: #6100E0;
+    -fx-text-fill: white;
+}
+
+
+#selectorFecha .day-cell {
+    -fx-border-color: #494853;
+}
+
+
+#selectorFecha .day-cell:disabled {
+    -fx-opacity: 0.35;
+}
+
+
+#selectorFecha .left-arrow,
+#selectorFecha .right-arrow {
+    -fx-background-color: #BDBDBD;
+}
+
+#selectorFecha {
+    -fx-background-color: #383741;
+    -fx-background-insets: 0;
+    -fx-background-radius: 3px;
+    -fx-border-width: 0;
+}
+
+#selectorFecha > .arrow-button {
+    -fx-background-color: #6100E0;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0 3px 3px 0;
+    -fx-cursor: hand;
+}
+
+#selectorFecha > .arrow-button > .arrow {
+    -fx-shape: "M3 2V1Q3 0 4 0Q5 0 5 1V2H9V1Q9 0 10 0Q11 0 11 1V2H12Q14 2 14 4V12Q14 14 12 14H2Q0 14 0 12V4Q0 2 2 2Z M2 4V6H12V4Z M2 7.5V12H12V7.5Z";
+    -fx-background-color: #383741;
+    -fx-background-insets: 0;
+    -fx-padding: 7px;
+    -fx-scale-shape: true;
+}
+
+#selectorFecha > .arrow-button:hover {
+    -fx-background-color: #391999;
+}

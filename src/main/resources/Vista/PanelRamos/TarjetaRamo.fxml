@@ -15,7 +15,7 @@
       stylesheets="@../../css/PanelRamos/TarjetaRamo.css"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controlador.PanelRamosController">
+      fx:controller="Controlador.TarjetaRamoController">
 
     <Region fx:id="barraColor" minWidth="18" prefWidth="18" maxWidth="18"
             styleClass="ramo-barra"/>
@@ -25,19 +25,31 @@
             <Insets top="18" right="18" bottom="18" left="28"/>
         </padding>
 
-        <!-- FALTAN ON MOUSE CLICKED PARA EL DESPLIEGEUE -->
         <HBox fx:id="encabezado" alignment="TOP_LEFT" styleClass="ramo-encabezado"
+              onMouseClicked="#alPresionarEncabezado"
              >
             <Label fx:id="lblNombre" wrapText="true" styleClass="ramo-nombre"
                    HBox.hgrow="ALWAYS" maxWidth="Infinity" minHeight="-Infinity"/>
-            <Button fx:id="btnEditar" styleClass="btn-editar-ramo"
-                    ><!-- FALTA ACCION BOTON -->
+            <Button fx:id="btnEditar" styleClass="btn-editar-ramo" onAction="#alPresionarEditar">
                 <graphic>
                     <Group scaleX="0.85" scaleY="0.85">
                         <SVGPath styleClass="icono-editar"
                                  content="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
                         <SVGPath styleClass="icono-editar"
                                  content="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </Group>
+                </graphic>
+            </Button>
+            <Button fx:id="btnEliminar" styleClass="btn-eliminar-ramo" onAction="#alPresionarEliminar">
+                <graphic>
+                    <Group scaleX="0.85" scaleY="0.85">
+                        <SVGPath styleClass="icono-eliminar" content="M3 6h18"/>
+                        <SVGPath styleClass="icono-eliminar"
+                                 content="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                        <SVGPath styleClass="icono-eliminar" content="M10 11v6"/>
+                        <SVGPath styleClass="icono-eliminar" content="M14 11v6"/>
+                        <SVGPath styleClass="icono-eliminar"
+                                 content="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
                     </Group>
                 </graphic>
             </Button>

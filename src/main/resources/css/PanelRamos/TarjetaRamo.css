@@ -59,3 +59,19 @@
 .btn-editar-ramo:hover .icono-editar {
     -fx-stroke: #b58be3;
 }
+/* Botón eliminar */
+.btn-eliminar-ramo {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-cursor: hand;
+}
+.icono-eliminar {
+    -fx-fill: transparent;
+    -fx-stroke: #b5524a;
+    -fx-stroke-width: 1.8;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+.btn-eliminar-ramo:hover .icono-eliminar {
+    -fx-stroke: #e06c62;
+}

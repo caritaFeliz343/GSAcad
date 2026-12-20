@@ -1,62 +1,66 @@
 package Controlador;
 
 import Modelo.Actividad;
+import Modelo.GestorAcademico;
+import Modelo.PrioridadRamo;
 import Modelo.Ramo;
+import Modelo.TipoActividad;
+import java.time.LocalDate;
 
 import java.util.List;
 
 public class Controlador {
+
+	private final GestorAcademico gestor = new GestorAcademico();
 
 	public void iniciar() {
 		// TODO - implement Controlador.iniciar
 		throw new UnsupportedOperationException();
 	}
 
-	/**
-	 * 
-	 * @param nombre
-	 */
-	public void agregarRamo(String nombre) {
-		// TODO - implement Controlador.agregarRamo
-		throw new UnsupportedOperationException();
+
+	public void crearRamo(String nombreRamo, PrioridadRamo prioridad, String colorHex)
+	{
+		Ramo ramoNuevo = new Ramo(nombreRamo, prioridad, colorHex);
+		gestor.agregarRamo(ramoNuevo);
 	}
 
-	/**
-	 * 
-	 * @param ramo
-	 * @param nombre
-	 * @param prioridad
-	 * @param fecha
-	 */
-	public void agregarTarea(int ramo, int nombre, int prioridad, int fecha) {
-		// TODO - implement Controlador.agregarTarea
-		throw new UnsupportedOperationException();
+	public void eliminarRamo(Ramo ramo)
+	{
+		gestor.eliminarRamo(ramo);
+	}
+	public List<Ramo> obtenerListaRamos()
+	{
+		return gestor.getRamos();
 	}
 
-	/**
-	 * 
-	 * @param ramo
-	 * @param nombre
-	 * @param prioridad
-	 * @param fecha
-	 */
-	public void agregarEvaluacion(int ramo, int nombre, int prioridad, int fecha) {
-		// TODO - implement Controlador.agregarEvaluacion
-		throw new UnsupportedOperationException();
+
+	public Actividad crearTarea(Ramo ramo, String nombre,
+								PrioridadRamo prioridad, LocalDate fecha) {
+
+		Actividad tarea = new Actividad(
+				nombre, prioridad, fecha, TipoActividad.TAREA
+		);
+
+		ramo.agregarActividad(tarea);
+
+		return tarea;
 	}
 
-	/**
-	 * 
-	 * @param actividad
-	 * @param completada
-	 */
+	public Actividad crearEvaluacion(Ramo ramo, String nombre,
+									 PrioridadRamo prioridad, LocalDate fecha) {
+
+		Actividad evaluacion = new Actividad(
+				nombre, prioridad, fecha, TipoActividad.EVALUACION
+		);
+
+		ramo.agregarActividad(evaluacion);
+
+		return evaluacion;
+	}
+
 	public void marcarActividad(Actividad actividad, boolean completada) {
 		// TODO - implement Controlador.marcarActividad
-		throw new UnsupportedOperationException();
-	}
-
-	public List<Ramo> getRamos() {
-		// TODO - implement Controlador.getRamos
 		throw new UnsupportedOperationException();
 	}
 
@@ -65,10 +69,6 @@ public class Controlador {
 		throw new UnsupportedOperationException();
 	}
 
-	/**
-	 * 
-	 * @param fecha
-	 */
 	public List<Actividad> getActividadesDelDia(int fecha) {
 		// TODO - implement Controlador.getActividadesDelDia
 		throw new UnsupportedOperationException();

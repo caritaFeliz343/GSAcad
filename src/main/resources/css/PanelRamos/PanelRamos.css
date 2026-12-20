@@ -58,9 +58,17 @@
     -fx-font-size: 10px;
     -fx-padding: 8 20 8 20;
     -fx-cursor: hand;
+    -fx-min-width: 150px;
 }
 .btn-organizar:hover {
     -fx-background-color: #2d2c35;
+}
+.btn-organizar:activo {
+    -fx-background-color: #6100E0;
+    -fx-text-fill: #FFFFFF;
+}
+.btn-organizar:activo:hover {
+    -fx-background-color: #4C22C8;
 }
 
 /* ScrollPane transparente */
@@ -100,4 +108,6 @@
     -fx-font-weight: bold;
 }
 
-
+.overlay{
+    -fx-background-color: rgb(0, 0 ,0 , 0.6);
+}

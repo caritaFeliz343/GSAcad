@@ -1,12 +1,10 @@
 package Controlador.Dialogos;
 
+import Controlador.IAlGuardarRamo;
 import Modelo.PrioridadRamo;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.ColorPicker;
-import javafx.scene.control.TextField;
-import javafx.scene.control.ToggleButton;
-import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.*;
 import javafx.scene.paint.Color;
 
 public class DialogosNuevoRamoController
@@ -17,14 +15,20 @@ public class DialogosNuevoRamoController
     private ColorPicker selectorColor;
     @FXML
     private ToggleGroup grupoPrioridad;
+    @FXML
+    private Label lblError;
 
     private Runnable alCerrar;
+
+    private IAlGuardarRamo listener;
 
     @FXML
     private void initialize()
     {
-
+        campoNombre.textProperty().addListener(
+                (observable, anterior, nuevo) -> ocultarError());
     }
+
     public void setAlCerrar(Runnable accion)
     {
         this.alCerrar = accion;
@@ -36,16 +40,34 @@ public class DialogosNuevoRamoController
         cerrar();
     }
 
+    public void setListener(IAlGuardarRamo listener)
+    {
+        this.listener = listener;   // Consiste en que esto dice que esta clase puede ser escuchada, es decir, dice algo
+                                    // como es listener(naranja), asi tod o lo de listener(rojo) despues pasa a la clase que esta escuchando
+    }
+
     @FXML
     private void alPresionarGuardar()
     {
-        // TODO IMPLEMENTAR
+        String nombreRamo = campoNombre.getText().strip();
         PrioridadRamo prioridadSeleccionada = obtenerPrioridad();
-        System.out.println("prioridadSeleccionada: " + prioridadSeleccionada);
-        System.out.println("GUARDADO DEBUG IMPLEMENTAME!!!!!!!!");
-        System.out.println("Color: " + colorAHex(selectorColor.getValue()));
+        String colorRamo = colorAHex(selectorColor.getValue());
+        try
+        {
+            if (listener != null)
+            {
+                listener.alGuardarRamo(nombreRamo, prioridadSeleccionada, colorRamo);
+            }
+        }
+        catch (IllegalArgumentException e)
+        {
+            mostrarError(e.getMessage());
+            return;
+        }
+
         cerrar();
     }
+
     private void cerrar()
     {
         if (alCerrar != null)
@@ -53,6 +75,7 @@ public class DialogosNuevoRamoController
             alCerrar.run();
         }
     }
+
     private String colorAHex(Color color)
     {
         return String.format("#%02X%02X%02X",
@@ -75,5 +98,17 @@ public class DialogosNuevoRamoController
     {
         String nombre = (String) grupoPrioridad.getSelectedToggle().getUserData();
         return PrioridadRamo.valueOf(nombre);
+    }
+
+    private void mostrarError(String mensaje)
+    {
+        lblError.setText(mensaje);
+        lblError.setVisible(true);
+        lblError.setManaged(true);
+    }
+    private void ocultarError()
+    {
+        lblError.setVisible(false);
+        lblError.setManaged(false);
     }
 }

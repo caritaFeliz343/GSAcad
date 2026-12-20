@@ -5,18 +5,22 @@ import java.util.List;
 
 public class GestorAcademico {
 
-	private ArrayList<Ramo> ramos;
+	private ArrayList<Ramo> ramos = new ArrayList<>();
 
-	public void agregarRamo() {
-		// TODO - implement GestorAcademico.agregarRamo
-		throw new UnsupportedOperationException();
+	public void agregarRamo(Ramo ramo)
+	{
+		ramos.add(ramo);
 	}
 
-	public void eliminarRamo() {
-		// TODO - implement GestorAcademico.eliminarRamo
-		throw new UnsupportedOperationException();
+	public void eliminarRamo(Ramo ramo)
+	{
+		ramos.remove(ramo);
 	}
 
+	public ArrayList<Ramo> getRamos()
+	{
+		return ramos;
+	}
 	public List<Actividad> actividadesPorPrioridad() {
 		// TODO - implement GestorAcademico.actividadesPorPrioridad
 		throw new UnsupportedOperationException();
