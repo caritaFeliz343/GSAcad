@@ -25,8 +25,8 @@
             <Insets top="18" right="18" bottom="18" left="28"/>
         </padding>
 
-        <!-- FALTAN ON MOUSE CLICKED PARA EL DESPLIEGEUE -->
         <HBox fx:id="encabezado" alignment="TOP_LEFT" styleClass="ramo-encabezado"
+              onMouseClicked="#alPresionarEncabezado"
              >
             <Label fx:id="lblNombre" wrapText="true" styleClass="ramo-nombre"
                    HBox.hgrow="ALWAYS" maxWidth="Infinity" minHeight="-Infinity"/>

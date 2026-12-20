@@ -1,36 +1,114 @@
 package Controlador;
 
+import Modelo.Actividad;
 import Modelo.Ramo;
+import Modelo.TipoActividad;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
+
+import java.time.format.DateTimeFormatter;
 import java.util.function.Consumer;
 
-public class TarjetaRamoController {
+public class TarjetaRamoController
+{
+    private static final DateTimeFormatter FORMATO_FECHA =
+            DateTimeFormatter.ofPattern("dd/MM/uuuu");
+
     @FXML
     private Label lblNombre;
     @FXML
     private Region barraColor;
+    @FXML
+    private HBox detalle;
+    @FXML
+    private Button btnEditar;
+    @FXML
+    private GridPane gridEvaluaciones;
+    @FXML
+    private GridPane gridTareas;
 
     private Ramo ramo;
     private Consumer<Ramo> alEditar;
 
     @FXML
-    private void alPresionarEditar() {
-        if (alEditar != null) {
+    private void initialize() {
+        btnEditar.addEventHandler(MouseEvent.MOUSE_CLICKED, MouseEvent::consume);
+    }
+    @FXML
+    private void alPresionarEditar()
+    {
+        if (alEditar != null)
+        {
             alEditar.accept(ramo);
         }
     }
+    public void alPresionarEncabezado()
+    {
+        boolean abrir = !detalle.isVisible();
+        detalle.setVisible(abrir);
+        detalle.setManaged(abrir);
+    }
 
-    public void setAlEditar(Consumer<Ramo> accion) {
+    public void setAlEditar(Consumer<Ramo> accion)
+    {
         this.alEditar = accion;
     }
 
-    public void setRamo(Ramo ramo) {
+    public void setRamo(Ramo ramo)
+    {
         this.ramo = ramo;
         lblNombre.setText(ramo.getNombre());
         // Mantiene el -fx-background-radius: 8 0 0 8 del CSS y solo cambia el color
         barraColor.setStyle("-fx-background-color: " + ramo.getColorHex() + ";");
+        cargarDetalle();
+    }
+
+    private void agregarFila(GridPane grid, int fila, Actividad actividad) {
+        Label nombre = new Label(actividad.getNombreActividad());
+        nombre.getStyleClass().add("ramo-item");
+
+        Label fecha = new Label(actividad.getFecha().format(FORMATO_FECHA));
+        fecha.getStyleClass().add("ramo-item-dato");
+
+        if (actividad.getCompletado()) {
+            nombre.getStyleClass().add("ramo-item-completada");
+            fecha.getStyleClass().add("ramo-item-completada");
+        }
+        grid.add(nombre, 0, fila);
+        grid.add(fecha, 1, fila);
+    }
+
+    private void cargarDetalle()
+    {
+        gridEvaluaciones.getChildren().clear();
+        gridTareas.getChildren().clear();
+
+        int filaEvaluaciones = 0;
+        int filaTareas = 0;
+
+        for (Actividad actividad : ramo.getActividades())
+        {
+            if (actividad.getTipoActividad() == TipoActividad.EVALUACION)
+            {
+                agregarFila(gridEvaluaciones, filaEvaluaciones++, actividad);
+            }
+            else
+            {
+                agregarFila(gridTareas, filaTareas++, actividad);
+            }
+        }
+        if (filaEvaluaciones == 0) agregarVacio(gridEvaluaciones, "Sin evaluaciones");
+        if (filaTareas == 0)      agregarVacio(gridTareas, "Sin tareas");
+    }
+    private void agregarVacio(GridPane grid, String texto) {
+        Label vacio = new Label(texto);
+        vacio.getStyleClass().add("ramo-item");
+        grid.add(vacio, 0, 0);
     }
 }
 

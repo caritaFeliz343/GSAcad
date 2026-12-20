@@ -92,6 +92,12 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
 
             raiz.getChildren().add(overlay);
 
+            overlay.setOnMouseClicked(event -> {
+                if (event.getTarget() == overlay) {
+                    raiz.getChildren().remove(overlay);
+                    mostrarRamos();   // vuelve a dibujar las tarjetas con los cambios hechos
+                }
+            });
         } catch (IOException e) {
             throw new IllegalStateException(
                     "No se pudo abrir el diálogo de edición", e
