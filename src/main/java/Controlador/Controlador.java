@@ -1,10 +1,7 @@
 package Controlador;
 
-import Modelo.Actividad;
-import Modelo.GestorAcademico;
-import Modelo.PrioridadRamo;
-import Modelo.Ramo;
-import Modelo.TipoActividad;
+import Modelo.*;
+
 import java.time.LocalDate;
 
 import java.util.List;
@@ -59,9 +56,9 @@ public class Controlador {
 		return evaluacion;
 	}
 
-	public void marcarActividad(Actividad actividad, boolean completada) {
-		// TODO - implement Controlador.marcarActividad
-		throw new UnsupportedOperationException();
+	public void cambiarEstado(Actividad actividad, EstadoActividad estadoNuevo)
+	{
+		actividad.setEstadoActividad(estadoNuevo);
 	}
 
 	public List<Actividad> getActividadesPorPrioridad() {

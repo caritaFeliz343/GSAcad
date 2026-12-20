@@ -43,9 +43,13 @@ public class Actividad {
 
 	public void setEstadoActividad(EstadoActividad estadoActividad)
 	{
+		if (estadoActividad == null)
+		{
+			throw new IllegalArgumentException("El estado de actividad es obligatorio.");
+		}
 		this.estadoActividad = estadoActividad;
 	}
-	public boolean compararCompletado()
+	public boolean compararSiCompletado()
 	{
 		return estadoActividad == EstadoActividad.COMPLETADO;
 	}
