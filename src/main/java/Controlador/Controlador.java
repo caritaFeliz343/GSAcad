@@ -6,6 +6,8 @@ import java.time.LocalDate;
 
 import java.util.List;
 
+import java.util.Map;
+
 public class Controlador {
 
 	private final GestorAcademico gestor = new GestorAcademico();
@@ -61,9 +63,14 @@ public class Controlador {
 		actividad.setEstadoActividad(estadoNuevo);
 	}
 
-	public List<Actividad> getActividadesPorPrioridad() {
-		// TODO - implement Controlador.getActividadesPorPrioridad
-		throw new UnsupportedOperationException();
+	public List<Map.Entry<Actividad, Ramo>> obtenerActividades()
+	{
+		return gestor.obtenerActividades();
+	}
+
+	public List<Actividad> obtenerActividadesRamo(Ramo ramo)
+	{
+		return gestor.obtenerActividadesPorRamo(ramo);
 	}
 
 	public List<Actividad> getActividadesDelDia(int fecha) {
