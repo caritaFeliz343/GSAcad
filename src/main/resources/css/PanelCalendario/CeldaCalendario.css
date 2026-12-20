@@ -1,0 +1,42 @@
+.celda-calendario {
+    -fx-background-color: #0d0d0d;
+    -fx-border-color: #7A73D1FF;
+    -fx-border-width: 0.5px;
+}
+
+.numero-dia {
+    -fx-text-fill: #cfcdd6;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.circulo-hoy {
+    -fx-fill: transparent;
+    -fx-stroke: #9b51ff;
+    -fx-stroke-width: 2.5px;
+}
+
+.indicador-tarea {
+    -fx-fill: transparent;
+    -fx-stroke-width: 3px;
+    -fx-stroke-line-cap: round;
+}
+
+.contador-adicionales {
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.dia-otro-mes {
+    -fx-text-fill: #64636b;
+}
+
+.celda-calendario {
+    -fx-cursor: hand;
+}
+
+.celda-calendario:hover {
+    -fx-border-color: #9b51ff;
+    -fx-border-width: 1px;
+}

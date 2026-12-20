@@ -4,31 +4,64 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
 
-<HBox fx:id="tarjeta" spacing="14" maxWidth="Infinity"
-      styleClass="tarjeta-evaluacion"
-      stylesheets="@/css/PanelCalendario/TarjetaProximaEvaluacion.css"
+<HBox fx:id="tarjeta"
       xmlns="http://javafx.com/javafx/21"
-      xmlns:fx="http://javafx.com/fxml/1">
-    <!-- No se de momento que controaldor controla esta tarjeta -->
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controlador.TarjetaCalendarioController"
+      stylesheets="@../../css/PanelCalendario/TarjetaCalendario.css"
+      styleClass="tarjeta-calendario"
+      alignment="CENTER_LEFT"
+      maxWidth="Infinity"
+      minWidth="0"
+      spacing="12">
 
     <padding>
-        <Insets top="10" right="14" bottom="10" left="10"/>
+        <Insets top="10" right="12" bottom="10" left="8"/>
     </padding>
 
-    <!-- Fecha: se llena desde el controlador -->
-    <VBox fx:id="bloqueFecha" alignment="CENTER"
-          minWidth="48" prefWidth="48" maxWidth="48"
-          styleClass="bloque-fecha">
-        <Label fx:id="lblDia" styleClass="fecha-dia"/>
-        <Label fx:id="lblMes" styleClass="fecha-mes"/>
+    <Region fx:id="barraColor"
+            minWidth="7"
+            prefWidth="7"
+            maxWidth="7"
+            maxHeight="Infinity"
+            styleClass="barra-calendario"/>
+
+    <VBox alignment="CENTER"
+          minWidth="45"
+          prefWidth="45"
+          maxWidth="45"
+          spacing="2">
+
+        <Label fx:id="lblDia"
+               styleClass="fecha-dia"/>
+
+        <Label fx:id="lblMes"
+               styleClass="fecha-mes"/>
+
     </VBox>
 
-    <!-- Textos: se llenan desde el controlador -->
-    <VBox spacing="4" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS" minWidth="0">
-        <Label fx:id="lblTitulo" wrapText="true" maxWidth="Infinity"
-               minHeight="-Infinity" styleClass="evaluacion-titulo"/>
-        <Label fx:id="lblRamo" wrapText="true" maxWidth="Infinity"
-               minHeight="-Infinity" styleClass="evaluacion-ramo"/>
+    <VBox spacing="4"
+          alignment="CENTER_LEFT"
+          HBox.hgrow="ALWAYS"
+          minWidth="0">
+
+        <Label fx:id="lblTitulo"
+               wrapText="true"
+               maxWidth="Infinity"
+               minHeight="-Infinity"
+               styleClass="calendario-tarjeta-titulo"/>
+
+        <Label fx:id="lblRamo"
+               wrapText="true"
+               maxWidth="Infinity"
+               minHeight="-Infinity"
+               styleClass="calendario-tarjeta-ramo"/>
+
+        <Label fx:id="lblPrioridad"
+               styleClass="calendario-tarjeta-prioridad"/>
+
     </VBox>
+
 </HBox>
