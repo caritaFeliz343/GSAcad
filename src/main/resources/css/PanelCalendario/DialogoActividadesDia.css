@@ -16,3 +16,10 @@
     -fx-font-family: "Monospaced";
     -fx-font-size: 12px;
 }
+
+.prio-prioridad {
+    -fx-text-fill: #cfcdd6;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
