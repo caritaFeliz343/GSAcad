@@ -25,6 +25,10 @@ public class Controlador {
 		gestor.agregarRamo(ramoNuevo);
 	}
 
+	public void eliminarRamo(Ramo ramo)
+	{
+		gestor.eliminarRamo(ramo);
+	}
 	public List<Ramo> obtenerListaRamos()
 	{
 		return gestor.getRamos();

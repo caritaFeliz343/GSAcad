@@ -40,6 +40,19 @@
                     </Group>
                 </graphic>
             </Button>
+            <Button fx:id="btnEliminar" styleClass="btn-eliminar-ramo" onAction="#alPresionarEliminar">
+                <graphic>
+                    <Group scaleX="0.85" scaleY="0.85">
+                        <SVGPath styleClass="icono-eliminar" content="M3 6h18"/>
+                        <SVGPath styleClass="icono-eliminar"
+                                 content="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                        <SVGPath styleClass="icono-eliminar" content="M10 11v6"/>
+                        <SVGPath styleClass="icono-eliminar" content="M14 11v6"/>
+                        <SVGPath styleClass="icono-eliminar"
+                                 content="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+                    </Group>
+                </graphic>
+            </Button>
         </HBox>
 
 

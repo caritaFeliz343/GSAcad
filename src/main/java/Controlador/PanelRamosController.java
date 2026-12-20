@@ -156,6 +156,7 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
                 TarjetaRamoController ctrl = loader.getController();
                 ctrl.setRamo(ramo);
                 ctrl.setAlEditar(this::alPresionarEditarRamo);
+                ctrl.setAlEliminar(this::alPresionarEliminarRamo);
 
                 contenedorTarjetas.getChildren().add(tarjeta);
             } catch (IOException e)
@@ -184,5 +185,10 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
         {
             btnOrganizar.getStyleClass().add("activo");
         }
+    }
+    private void alPresionarEliminarRamo(Ramo ramo)
+    {
+        controlador.eliminarRamo(ramo);
+        mostrarRamos();
     }
 }

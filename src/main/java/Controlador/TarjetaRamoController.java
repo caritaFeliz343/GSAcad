@@ -28,16 +28,25 @@ public class TarjetaRamoController
     @FXML
     private Button btnEditar;
     @FXML
+    private Button btnEliminar;
+    @FXML
     private GridPane gridEvaluaciones;
     @FXML
     private GridPane gridTareas;
 
     private Ramo ramo;
     private Consumer<Ramo> alEditar;
+    private Consumer<Ramo> alEliminar;
 
     @FXML
     private void initialize() {
         btnEditar.addEventHandler(MouseEvent.MOUSE_CLICKED, MouseEvent::consume);
+        btnEliminar.addEventHandler(MouseEvent.MOUSE_CLICKED, MouseEvent::consume);
+    }
+
+    public void setAlEditar(Consumer<Ramo> accion)
+    {
+        this.alEditar = accion;
     }
     @FXML
     private void alPresionarEditar()
@@ -47,16 +56,24 @@ public class TarjetaRamoController
             alEditar.accept(ramo);
         }
     }
+
+    public void setAlEliminar(Consumer<Ramo> accion)
+    {
+        this.alEliminar = accion;
+    }
+    @FXML
+    private void alPresionarEliminar()
+    {
+        if (alEliminar != null)
+        {
+            alEliminar.accept(ramo);
+        }
+    }
     public void alPresionarEncabezado()
     {
         boolean abrir = !detalle.isVisible();
         detalle.setVisible(abrir);
         detalle.setManaged(abrir);
-    }
-
-    public void setAlEditar(Consumer<Ramo> accion)
-    {
-        this.alEditar = accion;
     }
 
     public void setRamo(Ramo ramo)

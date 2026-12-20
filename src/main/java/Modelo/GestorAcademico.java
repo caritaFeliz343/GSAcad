@@ -12,9 +12,9 @@ public class GestorAcademico {
 		ramos.add(ramo);
 	}
 
-	public void eliminarRamo() {
-		// TODO - implement GestorAcademico.eliminarRamo
-		throw new UnsupportedOperationException();
+	public void eliminarRamo(Ramo ramo)
+	{
+		ramos.remove(ramo);
 	}
 
 	public ArrayList<Ramo> getRamos()
