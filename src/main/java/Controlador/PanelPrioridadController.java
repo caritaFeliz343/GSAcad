@@ -1,6 +1,7 @@
 package Controlador;
 
 import Modelo.Actividad;
+import Modelo.TipoActividad;
 import Modelo.EstadoActividad;
 import Modelo.Ramo;
 import javafx.fxml.FXML;
@@ -8,6 +9,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.VBox;
+import java.util.Map;
 
 import java.io.IOException;
 
@@ -50,13 +52,19 @@ public class PanelPrioridadController implements Actualizable
         contenedorEnProceso.getChildren().clear();
         contenedorCompletado.getChildren().clear();
 
-        for (Ramo ramo : controlador.obtenerListaRamos())
+        for (Map.Entry<Actividad, Ramo> pareja :
+                controlador.obtenerActividades())
         {
-            for (Actividad actividad : ramo.getActividades())
-            {
-                Node tarjeta = crearTarjeta(actividad, ramo);
-                contenedorDe(actividad.getEstadoActividad()).getChildren().add(tarjeta);
-            }
+            Actividad actividad = pareja.getKey();
+            Ramo ramo = pareja.getValue();
+
+            Node tarjeta = crearTarjeta(actividad, ramo);
+
+            VBox destino = contenedorDe(
+                    actividad.getEstadoActividad()
+            );
+
+            destino.getChildren().add(tarjeta);
         }
     }
 
@@ -72,21 +80,42 @@ public class PanelPrioridadController implements Actualizable
 
     private Node crearTarjeta(Actividad actividad, Ramo ramo)
     {
+        String archivo;
+
+        if (actividad.getTipoActividad() == TipoActividad.TAREA)
+        {
+            archivo = "TarjetaTarea.fxml";
+        }
+        else
+        {
+            archivo = "TarjetaPrueba.fxml";
+        }
+
         try
         {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/Vista/PanelPrioridad/TarjetaTarea.fxml"));
+                    getClass().getResource(
+                            "/Vista/PanelPrioridad/" + archivo
+                    )
+            );
+
             Node tarjeta = loader.load();
 
-            TarjetaPrioridadController ctrl = loader.getController();
+            TarjetasPrioridadController ctrl = loader.getController();
+
             ctrl.configurar(actividad, ramo);
-            ctrl.setAlIniciarArrastre(a -> actividadArrastrada = a);
+
+            ctrl.setAlIniciarArrastre(
+                    a -> actividadArrastrada = a
+            );
 
             return tarjeta;
         }
         catch (IOException e)
         {
-            throw new IllegalStateException("No se pudo cargar la tarjeta de la actividad", e);
+            throw new IllegalStateException(
+                    "No se pudo cargar " + archivo, e
+            );
         }
     }
     private void configurarDestino(VBox columna, EstadoActividad estado)
