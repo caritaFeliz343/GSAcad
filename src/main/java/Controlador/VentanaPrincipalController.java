@@ -37,6 +37,7 @@ public class VentanaPrincipalController
     {
         // La barra avisa, la ventana decide
         barraController.setAlElegirVista(this::mostrarVista);
+        mostrarVista( BarraNavegacionController.PANEL_RAMOS);
     }
 
     public void mostrarVista(String nombre)
