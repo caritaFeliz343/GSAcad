@@ -1,0 +1,57 @@
+.tarjeta-calendario {
+    -fx-background-color: #232229;
+    -fx-background-radius: 8;
+}
+
+.tarjeta-calendario:hover {
+    -fx-background-color: #2b2a33;
+}
+
+.barra-calendario {
+    -fx-background-radius: 4;
+}
+
+.fecha-dia {
+    -fx-text-fill: #39FF14;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.fecha-mes {
+    -fx-text-fill: #cfcdd6;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.calendario-tarjeta-titulo {
+    -fx-text-fill: white;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.calendario-tarjeta-ramo {
+    -fx-text-fill: #cfcdd6;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 11px;
+}
+
+.calendario-tarjeta-prioridad {
+    -fx-text-fill: #b89aff;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 10px;
+}
+
+.fecha-vencida {
+    -fx-text-fill: #ff5252;
+}
+
+.tarjeta-seleccionable {
+    -fx-cursor: hand;
+}
+
+.tarjeta-seleccionable:hover {
+    -fx-background-color: #34323e;
+}

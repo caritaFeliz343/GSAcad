@@ -1,0 +1,18 @@
+.dialogo-dia {
+    -fx-background-color: #151417;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+}
+
+.titulo-dia {
+    -fx-text-fill: white;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+}
+
+.mensaje-dia {
+    -fx-text-fill: #b7b5c0;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 12px;
+}
