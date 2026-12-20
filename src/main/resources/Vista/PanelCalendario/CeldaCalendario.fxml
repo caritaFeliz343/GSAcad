@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<StackPane fx:id="celda"
+           minWidth="0"
+           minHeight="0"
+           maxWidth="Infinity"
+           maxHeight="Infinity"
+           styleClass="celda-calendario"
+           stylesheets="@../../css/PanelCalendario/CeldaCalendario.css"
+           xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="Controlador.CeldaCalendarioController">
+
+    <StackPane fx:id="fondoEvaluacion"
+               maxWidth="Infinity"
+               maxHeight="Infinity"
+               mouseTransparent="true"
+               visible="false"/>
+
+    <Circle fx:id="circuloHoy"
+            radius="17"
+            styleClass="circulo-hoy"
+            visible="false"/>
+
+    <Label fx:id="lblDia"
+           styleClass="numero-dia"/>
+
+    <SVGPath fx:id="indicadorTarea"
+             content="M0 0 L10 10 M10 0 L0 10"
+             styleClass="indicador-tarea"
+             StackPane.alignment="BOTTOM_CENTER"
+             visible="false">
+
+        <StackPane.margin>
+            <Insets bottom="5"/>
+        </StackPane.margin>
+
+    </SVGPath>
+
+    <Label fx:id="lblAdicionales"
+           styleClass="contador-adicionales"
+           StackPane.alignment="TOP_RIGHT"
+           visible="false">
+
+        <StackPane.margin>
+            <Insets top="3" right="5"/>
+        </StackPane.margin>
+
+    </Label>
+
+</StackPane>
