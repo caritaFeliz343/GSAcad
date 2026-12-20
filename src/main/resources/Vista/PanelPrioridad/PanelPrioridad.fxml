@@ -24,7 +24,8 @@
         <HBox spacing="16" VBox.vgrow="ALWAYS">
 
             <!-- Columna: Por Hacer -->
-            <VBox spacing="14" styleClass="panel-gris" HBox.hgrow="ALWAYS">
+            <VBox spacing="14" styleClass="panel-gris" HBox.hgrow="ALWAYS"
+                prefWidth="0" minWidth="0" maxWidth="Infinity">
                 <padding>
                     <Insets top="18" right="16" bottom="18" left="16"/>
                 </padding>
@@ -41,7 +42,8 @@
             </VBox>
 
             <!-- Columna: En Proceso -->
-            <VBox spacing="14" styleClass="panel-gris" HBox.hgrow="ALWAYS">
+            <VBox spacing="14" styleClass="panel-gris" HBox.hgrow="ALWAYS"
+                prefWidth="0" minWidth="0" maxWidth="Infinity">
                 <padding>
                     <Insets top="18" right="16" bottom="18" left="16"/>
                 </padding>
@@ -58,7 +60,8 @@
             </VBox>
 
             <!-- Columna: Completado -->
-            <VBox spacing="14" styleClass="panel-gris" HBox.hgrow="ALWAYS">
+            <VBox spacing="14" styleClass="panel-gris" HBox.hgrow="ALWAYS"
+                  prefWidth="0" minWidth="0" maxWidth="Infinity">
                 <padding>
                     <Insets top="18" right="16" bottom="18" left="16"/>
                 </padding>

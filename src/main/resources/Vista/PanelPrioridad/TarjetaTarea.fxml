@@ -8,12 +8,12 @@
 <?import javafx.scene.shape.Circle?>
 
 <HBox fx:id="tarjeta" spacing="10" alignment="CENTER_LEFT"
-      minWidth="200" prefWidth="200" maxWidth="200"
+      prefWidth="200" maxWidth="Infinity"
       styleClass="prio-tarjeta"
-      stylesheets="@../../css/PanelPrioridad/PanelPrioridad.css"
+      stylesheets="@../../css/PanelPrioridad/TarjetaTarea.css"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controlador.PanelPrioridadController">
+      fx:controller="Controlador.TarjetaPrioridadController">
 
     <padding>
         <Insets top="6" right="12" bottom="6" left="6"/>
