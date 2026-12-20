@@ -11,11 +11,17 @@ import javafx.scene.input.TransferMode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import java.time.format.DateTimeFormatter;
 
 import java.util.function.Consumer;
 
-public class TarjetaPrioridadController
+public class TarjetasPrioridadController
 {
+    @FXML
+    private Label lblFecha;
+
+    private static final DateTimeFormatter FORMATO_FECHA =
+            DateTimeFormatter.ofPattern("dd/MM/uuuu");
     @FXML
     private HBox tarjeta;
     @FXML
@@ -61,8 +67,16 @@ public class TarjetaPrioridadController
         this.actividad = actividad;
 
         lblTitulo.setText(actividad.getNombreActividad());
+
         lblRamo.setText(ramo.getNombre());
-        barraColor.setStyle("-fx-background-color: " + ramo.getColorHex() + ";");
+
+        lblFecha.setText(
+                "Fecha: " + actividad.getFecha().format(FORMATO_FECHA)
+        );
+
+        barraColor.setStyle(
+                "-fx-background-color: " + ramo.getColorHex() + ";"
+        );
 
         if (actividad.compararSiCompletado())
         {
