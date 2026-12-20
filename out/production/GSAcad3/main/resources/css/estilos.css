@@ -1,0 +1,64 @@
+.root {
+    -bg: #0D0D0D;
+    -surface: #17161A;
+    -surface-raised: #212026;
+    -primary: #6100E0;
+    -primary-hover: #4C22C8;
+    -disabled: #766C91;
+    -text: #FFFFFF;
+    -text-muted: #afadb1;
+    -icon-muted: #554F68;
+    -icon-active: #6100E0;
+    -icon-hover: #7D5C9B;
+}
+
+.fondo-principal {
+    -fx-background-color: -bg;
+}
+
+.contenedor-ramos {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8px;
+}
+
+.contenedor-calendario {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8px;
+    -fx-padding: 24px 20px;
+    -fx-spacing: 16px;
+    -fx-pref-width: 240px;
+
+}
+
+/*ESTILO DE BARRA DE NAVEGACION */
+.barra-navegacion {
+    -fx-background-color: -surface;
+    -fx-background-radius: 8px;
+    -fx-padding: 22px 8px;
+}
+
+
+.boton-nav {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10px;
+    -fx-padding: 8px;
+    -fx-cursor: hand;
+}
+
+
+.boton-nav .icono-nav {
+    -fx-icon-color: -icon-muted;
+}
+
+.boton-nav:hover {
+    -fx-background-color: -icon-hover;
+}
+
+.boton-nav:hover .icono-nav {
+    -fx-icon-color: -icon-hover;
+}
+
+
+.boton-nav-activo .icono-nav {
+    -fx-icon-color: -icon-active;
+}

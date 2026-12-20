@@ -19,11 +19,16 @@ public class Launcher extends Application {
                 getClass().getResource("/Vista/VentanaPrincipal.fxml")
         );
 
-        Scene scene = new Scene(loader.load());
+        Scene scene = new Scene(loader.load(),1200, 720);
         CSSFX.start();
+
         stage.setTitle("GSAcad");
-        stage.setMaximized(true);
         stage.setScene(scene);
+
+        scene.getRoot().applyCss();
+        scene.getRoot().layout();
+
+        stage.centerOnScreen();
         stage.show();
     }
 }
