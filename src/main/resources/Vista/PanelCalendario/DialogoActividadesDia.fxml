@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controlador.Dialogos.DialogoActividadesDiaController"
+      stylesheets="@../../css/PanelCalendario/DialogoActividadesDia.css"
+      styleClass="dialogo-dia"
+      alignment="TOP_CENTER"
+      spacing="20"
+      prefWidth="420"
+      maxWidth="420"
+      prefHeight="420"
+      maxHeight="420"
+      minHeight="0">
+
+    <padding>
+        <Insets top="24" right="24" bottom="24" left="24"/>
+    </padding>
+
+    <Label fx:id="lblTitulo"
+           styleClass="titulo-dia"
+           alignment="CENTER"
+           maxWidth="Infinity"
+           wrapText="true"/>
+
+    <ScrollPane fitToWidth="true"
+                minHeight="0"
+                VBox.vgrow="ALWAYS"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                styleClass="scroll-tarjetas">
+
+        <content>
+
+            <VBox fx:id="contenedorActividades"
+                  spacing="12"
+                  alignment="TOP_CENTER"
+                  styleClass="contenedor-tarjetas"/>
+
+        </content>
+
+    </ScrollPane>
+
+</VBox>
