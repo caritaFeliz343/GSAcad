@@ -3,27 +3,16 @@
 }
 
 .encabezado-dia {
-    -fx-background-color: -bg;
-    -fx-text-fill: -text-muted;
-    -fx-font-size: 18px;
+    -fx-background-color: #0d0d0d;
+    -fx-text-fill: #cfcdd6;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
     -fx-alignment: center;
 
-    -fx-pref-height: 60px;
+    -fx-pref-height: 40px;
 
-
-    -fx-border-color: #39393D;
+    -fx-border-color: #7A73D1FF;
     -fx-border-width: 0.5px;
-}
-
-.celda-calendario {
-    -fx-background-color: -bg;
-    -fx-text-fill: -text-muted;
-    -fx-font-size: 20px;
-    -fx-alignment: center;
-
-    -fx-border-color: #39393D;
-    -fx-border-width: 0.5px;
-
 }
 
 .calendario-root {
@@ -102,5 +91,15 @@
     -fx-padding: 0;
 }
 
+.mensaje-calendario {
+    -fx-text-fill: #8c8999;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 11px;
+    -fx-padding: 16 0 16 0;
+}
+
+.overlay-dia {
+    -fx-background-color: rgba(0, 0, 0, 0.72);
+}
 
 
