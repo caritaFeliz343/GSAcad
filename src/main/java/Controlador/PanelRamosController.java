@@ -12,11 +12,18 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
 
 public class PanelRamosController implements IAlGuardarRamo, Actualizable
 {
 
+    private boolean ordenarPorPrioridad = false;
+
     private Controlador controlador;
+
     @FXML
     private Button btnAgregarRamo;
 
@@ -24,8 +31,16 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
     private StackPane raiz;
 
     @FXML
+    private Button btnOrganizar;
+
+    @FXML
     private VBox contenedorTarjetas;
 
+    @FXML
+    private void initialize()
+    {
+        actualizarBotonOrganizar();
+    }
     @FXML
     private void alPresionarAgregarRamo()
     {
@@ -61,6 +76,14 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
         {
             throw new IllegalStateException("No se pudo abrir el diálogo", e);
         }
+    }
+
+    @FXML
+    private void alPresionarOrganizar()
+    {
+        ordenarPorPrioridad = !ordenarPorPrioridad;
+        actualizarBotonOrganizar();
+        mostrarRamos();
     }
 
     private void alPresionarEditarRamo(Ramo ramo) {
@@ -116,7 +139,13 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
     {
         contenedorTarjetas.getChildren().clear();
 
-        for (Ramo ramo : controlador.obtenerListaRamos())
+        List<Ramo> ramos = new ArrayList<>(controlador.obtenerListaRamos());
+        Collections.reverse(ramos);
+        if (ordenarPorPrioridad)
+        {
+            ramos.sort(Comparator.comparing(Ramo::getPrioridad).reversed()); // Esto es para obtener la prioridad de cada ramo, como ejecutar el metodo corresponiente en cada uno
+        }
+        for (Ramo ramo : ramos)
         {
             try
             {
@@ -145,5 +174,15 @@ public class PanelRamosController implements IAlGuardarRamo, Actualizable
     public void actualizar()
     {
         mostrarRamos();
+    }
+
+    private void actualizarBotonOrganizar()
+    {
+        btnOrganizar.setText(ordenarPorPrioridad ? "Orden: prioridad" : "Orden: recientes");
+        btnOrganizar.getStyleClass().remove("activo");
+        if (ordenarPorPrioridad)
+        {
+            btnOrganizar.getStyleClass().add("activo");
+        }
     }
 }

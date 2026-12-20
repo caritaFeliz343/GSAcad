@@ -46,7 +46,8 @@
 
             <Region HBox.hgrow="ALWAYS"/>
 
-            <Button fx:id="btnOrganizar" text="Organizar" styleClass="btn-organizar"/>   <!-- Falta el onaction -->
+            <Button fx:id="btnOrganizar" text="Organizar" styleClass="btn-organizar"
+            onAction="#alPresionarOrganizar"/>
         </HBox>
 
         <!-- Zona de tarjetas (con scroll) -->
