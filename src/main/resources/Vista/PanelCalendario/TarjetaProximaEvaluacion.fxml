@@ -7,7 +7,7 @@
 
 <HBox fx:id="tarjeta" spacing="14" maxWidth="Infinity"
       styleClass="tarjeta-evaluacion"
-      stylesheets="@/css/PanelCalendario/TrajetaProximaEvaluacion.css"
+      stylesheets="@/css/PanelCalendario/TarjetaProximaEvaluacion.css"
       xmlns="http://javafx.com/javafx/21"
       xmlns:fx="http://javafx.com/fxml/1">
     <!-- No se de momento que controaldor controla esta tarjeta -->

@@ -7,7 +7,7 @@ public class Actividad {
 	private String nombre;
 	private PrioridadRamo prioridad;
 	private LocalDate fecha;
-	private boolean completado = false;
+	private EstadoActividad estadoActividad = EstadoActividad.POR_HACER;
 	private TipoActividad tipoActividad;
 
 	public Actividad(String nombre, PrioridadRamo prioridad, LocalDate fecha, TipoActividad tipoActividad)
@@ -27,9 +27,10 @@ public class Actividad {
 	{
 		return prioridad;
 	}
-	public boolean getCompletado()
+
+	public EstadoActividad getEstadoActividad()
 	{
-		return completado;
+		return estadoActividad;
 	}
 	public TipoActividad getTipoActividad()
 	{
@@ -39,12 +40,13 @@ public class Actividad {
 	{
 		return fecha;
 	}
-	public void marcarCompletado()
+
+	public void setEstadoActividad(EstadoActividad estadoActividad)
 	{
-		this.completado = true;
-	}		
-	public void desmarcarCompletado()
+		this.estadoActividad = estadoActividad;
+	}
+	public boolean compararCompletado()
 	{
-		this.completado = false;
+		return estadoActividad == EstadoActividad.COMPLETADO;
 	}
 }

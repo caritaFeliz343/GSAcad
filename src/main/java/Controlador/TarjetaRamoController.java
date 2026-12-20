@@ -92,7 +92,7 @@ public class TarjetaRamoController
         Label fecha = new Label(actividad.getFecha().format(FORMATO_FECHA));
         fecha.getStyleClass().add("ramo-item-dato");
 
-        if (actividad.getCompletado()) {
+        if (actividad.compararCompletado()) {
             nombre.getStyleClass().add("ramo-item-completada");
             fecha.getStyleClass().add("ramo-item-completada");
         }
