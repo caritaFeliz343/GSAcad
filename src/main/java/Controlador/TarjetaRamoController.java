@@ -10,6 +10,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
+import java.util.List;
 
 import java.time.format.DateTimeFormatter;
 import java.util.function.Consumer;
@@ -76,13 +77,17 @@ public class TarjetaRamoController
         detalle.setManaged(abrir);
     }
 
-    public void setRamo(Ramo ramo)
+    public void setRamo(Ramo ramo, List<Actividad> actividades)
     {
         this.ramo = ramo;
+
         lblNombre.setText(ramo.getNombre());
-        // Mantiene el -fx-background-radius: 8 0 0 8 del CSS y solo cambia el color
-        barraColor.setStyle("-fx-background-color: " + ramo.getColorHex() + ";");
-        cargarDetalle();
+
+        barraColor.setStyle(
+                "-fx-background-color: " + ramo.getColorHex() + ";"
+        );
+
+        cargarDetalle(actividades);
     }
 
     private void agregarFila(GridPane grid, int fila, Actividad actividad) {
@@ -100,7 +105,7 @@ public class TarjetaRamoController
         grid.add(fecha, 1, fila);
     }
 
-    private void cargarDetalle()
+    private void cargarDetalle(List<Actividad> actividades)
     {
         gridEvaluaciones.getChildren().clear();
         gridTareas.getChildren().clear();
@@ -108,7 +113,7 @@ public class TarjetaRamoController
         int filaEvaluaciones = 0;
         int filaTareas = 0;
 
-        for (Actividad actividad : ramo.getActividades())
+        for (Actividad actividad : actividades)
         {
             if (actividad.getTipoActividad() == TipoActividad.EVALUACION)
             {
@@ -119,12 +124,23 @@ public class TarjetaRamoController
                 agregarFila(gridTareas, filaTareas++, actividad);
             }
         }
-        if (filaEvaluaciones == 0) agregarVacio(gridEvaluaciones, "Sin evaluaciones");
-        if (filaTareas == 0)      agregarVacio(gridTareas, "Sin tareas");
+
+        if (filaEvaluaciones == 0)
+        {
+            agregarVacio(gridEvaluaciones, "Sin evaluaciones");
+        }
+
+        if (filaTareas == 0)
+        {
+            agregarVacio(gridTareas, "Sin tareas");
+        }
     }
-    private void agregarVacio(GridPane grid, String texto) {
+    private void agregarVacio(GridPane grid, String texto)
+    {
         Label vacio = new Label(texto);
+
         vacio.getStyleClass().add("ramo-item");
+
         grid.add(vacio, 0, 0);
     }
 }
