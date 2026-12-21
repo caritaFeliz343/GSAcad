@@ -165,7 +165,7 @@ public class CeldaCalendarioController
         }
     }
 
-    public void limpiarCelda()
+    private void limpiarCelda()
     {
         lblDia.setText("");
 

@@ -9,7 +9,8 @@ public class BarraNavegacionController {
     public static final String PANEL_RAMOS = "PanelRamos";
     public static final String VISTA_CALENDARIO = "PanelCalendario";
     public static final String PANEL_PRIORIDAD = "PanelPrioridad";
-    public VBox barra;
+    @FXML
+    private VBox barra;
 
     @FXML private ToggleButton btnRamos;
     @FXML private ToggleButton btnCalendario;
