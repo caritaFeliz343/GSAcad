@@ -1,0 +1,62 @@
+.scroll-tarjetas,
+.scroll-tarjetas > .viewport,
+.contenedor-tarjetas {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.scroll-tarjetas {
+    -fx-padding: 0;
+}
+.scroll-tarjetas .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8;
+}
+.scroll-tarjetas .scroll-bar .thumb {
+    -fx-background-color: #3a3945;
+    -fx-background-radius: 4;
+}
+.scroll-tarjetas .scroll-bar .track,
+.scroll-tarjetas .scroll-bar .increment-button,
+.scroll-tarjetas .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.panel-gris {
+    -fx-background-color: #1a191f;
+    -fx-background-radius: 6;
+}
+
+.prioridad-root {
+    -fx-background-color: #0d0d0d;
+}
+
+.titulo-panel {
+    -fx-text-fill: white;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.prioridad-root {
+    -fx-background-color: #0d0d0d;
+}
+
+.titulo-vista {
+    -fx-text-fill: white;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.titulo-panel {
+    -fx-text-fill: white;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.panel-gris.columna-destino {
+    -fx-border-color: #6100E0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 6;
+}

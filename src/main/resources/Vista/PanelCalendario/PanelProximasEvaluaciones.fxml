@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="Controlador.PanelProximasEvaluacionesController"
+      spacing="14"
+      minHeight="0"
+      prefHeight="0"
+      maxHeight="Infinity"
+      VBox.vgrow="ALWAYS"
+      styleClass="panel-gris">
+
+    <padding>
+        <Insets top="18" right="16" bottom="18" left="16"/>
+    </padding>
+
+    <Label text="Próximas evaluaciones"
+           alignment="CENTER"
+           maxWidth="Infinity"
+           styleClass="titulo-panel"/>
+
+    <ScrollPane fitToWidth="true"
+                minHeight="0"
+                hbarPolicy="NEVER"
+                vbarPolicy="AS_NEEDED"
+                styleClass="scroll-tarjetas"
+                VBox.vgrow="ALWAYS">
+
+        <content>
+
+            <VBox fx:id="contenedorEvaluaciones"
+                  spacing="10"
+                  alignment="TOP_CENTER"
+                  styleClass="contenedor-tarjetas"/>
+
+        </content>
+
+    </ScrollPane>
+
+</VBox>
