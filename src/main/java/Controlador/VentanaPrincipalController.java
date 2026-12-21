@@ -14,7 +14,8 @@ import javafx.scene.layout.VBox;
 
 public class VentanaPrincipalController
 {
-    public VBox barra;
+    @FXML
+    private VBox barra;
     @FXML
     private StackPane contenido;
 
@@ -37,7 +38,7 @@ public class VentanaPrincipalController
         mostrarVista( BarraNavegacionController.PANEL_RAMOS);
     }
 
-    public void mostrarVista(String nombre)
+    private void mostrarVista(String nombre)
     {
         Node vista = vistas.containsKey(nombre) ? vistas.get(nombre) : cargarVista(nombre);
         contenido.getChildren().setAll(vista);

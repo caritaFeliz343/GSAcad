@@ -52,7 +52,7 @@ public class DialogoNuevaActividadController {
     @FXML
     private Label lblError;
 
-    public void configurar(TipoActividad tipo,
+    private void configurar(TipoActividad tipo,
                            Consumer<Actividad> alGuardar) {
 
         this.tipo = tipo;
